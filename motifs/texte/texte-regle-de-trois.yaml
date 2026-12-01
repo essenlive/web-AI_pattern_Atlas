@@ -16,6 +16,13 @@ antidote: >-
   Garder le nombre d'éléments qui correspond à la réalité : un, deux ou cinq.
 exemples:
   - nature: reconstitue
+    image: medias/texte-regle-de-trois-01.webp
+    alt: "Page « Qui sommes-nous » d'un studio, où chaque énumération compte exactement trois éléments."
+    annotations:
+      - "Trois adjectifs pour les objets."
+      - "Trois adjectifs pour les clients."
+      - "Trois « piliers »."
+      - "Encore trois adjectifs : le ternaire revient à chaque phrase."
     contenu: >-
       Notre studio conçoit des objets durables, élégants et innovants, pour des
       clients exigeants, curieux et engagés.

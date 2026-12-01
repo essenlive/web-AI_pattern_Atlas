@@ -17,9 +17,16 @@ antidote: >-
   pour construire la palette, et utiliser des neutres teintés.
 exemples:
   - nature: reconstitue
+    image: medias/web-palette-ia-01.webp
+    alt: "Page d'accueil d'un logiciel fictif : fond presque noir, halo violet, titre en dégradé violet vers cyan, bouton lumineux."
+    annotations:
+      - "Halo flou violet et bleu derrière le titre."
+      - "Titre en dégradé violet, bleu, cyan sur fond sombre."
+      - "Bouton en dégradé avec une lueur colorée."
     contenu: >-
       Hero plein écran fond #0b0b12, titre en dégradé #7c3aed vers #2563eb, halo
       flou violet derrière, bouton cyan lumineux.
+    version_humaine: "Fond blanc cassé, titre noir composé dans la typographie de la marque, une seule couleur d'accent tirée du produit (le vert de l'emballage), une photo réelle du produit à droite."
 sources:
   - titre: "Impeccable, anti-patterns (couleur)"
     url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns

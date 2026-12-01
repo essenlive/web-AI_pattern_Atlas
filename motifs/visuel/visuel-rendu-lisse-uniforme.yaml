@@ -18,9 +18,16 @@ antidote: >-
   graphique marqué.
 exemples:
   - nature: reconstitue
+    image: medias/visuel-rendu-lisse-uniforme-01.webp
+    alt: "Illustration schématique : un objet lisse et brillant au centre, lumière dorée uniforme, taches de flou en arrière-plan."
+    annotations:
+      - "Sujet centré, matière lisse « plastique » avec reflet parfait."
+      - "Arrière-plan en taches de flou décoratives."
+      - "Lumière dorée venant de partout, sans source identifiable."
     contenu: >-
       Visuel d'atelier : un artisan souriant au centre, lumière dorée, arrière-plan
       flou parfait, outils sur l'établi aux formes légèrement fondues.
+    version_humaine: "Une vraie photo de l'objet dans l'atelier : lumière d'une fenêtre sur le côté, traces d'usage, arrière-plan réel et un peu encombré."
 sources: []
 statut: propose
 auteurs: [essenlive]

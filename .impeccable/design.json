@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T17:15:00Z",
+  "title": "Design System: Atlas des motifs IA",
+  "extensions": {
+    "colorMeta": {
+      "encre": { "role": "neutral", "displayName": "Encre", "tonalRamp": ["#111111", "#262626", "#3a3a3a", "#595959", "#7a7a7a", "#a3a3a3", "#dcdcdc", "#f2f2f0"] },
+      "signal-fort": { "role": "primary", "displayName": "Signal fort", "tonalRamp": ["#5c1f05", "#8a2f08", "#b8400b", "#e8590c", "#f47b3d", "#f9a273", "#fdd5bf", "#fff1e8"] },
+      "signal-moyen": { "role": "secondary", "displayName": "Signal moyen", "tonalRamp": ["#5e2b04", "#8f4307", "#c25c0b", "#fd7e14", "#fe9b4a", "#ffbb82", "#ffe3c8", "#fff4ea"] },
+      "signal-faible": { "role": "tertiary", "displayName": "Signal faible", "tonalRamp": ["#6b3d0a", "#995a12", "#c97f22", "#f5a54a", "#ffc078", "#ffd5a3", "#fff1df", "#fffaf3"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Titre d'étiquette", "purpose": "Titres de page et de fiche, en capitales." },
+      "label": { "displayName": "Intitulé", "purpose": "Rubriques, pavés, navigation, échelle." },
+      "body": { "displayName": "Lecture", "purpose": "Texte courant, très lisible, aussi en projection." }
+    },
+    "shadows": [
+      { "name": "repere", "value": "0 2px 6px rgba(0,0,0,.35)", "purpose": "Uniquement sur les repères posés dans les images d'exemple." }
+    ],
+    "motion": [],
+    "breakpoints": [
+      { "name": "fiche-colonne", "value": "56rem" },
+      { "name": "accueil-colonne", "value": "60rem" },
+      { "name": "mobile", "value": "42rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Échelle graduée",
+      "kind": "custom",
+      "refersTo": "signal-grande",
+      "description": "Trois flèches croissantes, palier du motif en couleur pleine et curseur noir.",
+      "html": "<div class=\"ds-echelle\"><div class=\"ds-p\"><span class=\"ds-b ds-f\" style=\"width:41%\">Faible</span></div><div class=\"ds-p\"><span class=\"ds-b ds-m ds-on\" style=\"width:56%\">Moyen</span><span class=\"ds-cur\">Moyen</span></div><div class=\"ds-p\"><span class=\"ds-b ds-x\" style=\"width:71%\">Fort</span></div></div>",
+      "css": ".ds-echelle{display:grid;gap:5px;width:22rem;font-family:'Barlow Condensed',sans-serif}.ds-p{display:flex;align-items:center;gap:4px}.ds-b{height:2.1rem;display:flex;align-items:center;padding-left:.6rem;font-weight:700;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - .9rem) 0,100% 50%,calc(100% - .9rem) 100%,0 100%);color:#3a3a3a}.ds-f{background:#fff1df}.ds-m{background:#ffe3c8}.ds-x{background:#fdd5bf}.ds-on.ds-m{background:#fd7e14;color:#111}.ds-cur{height:2.1rem;display:flex;align-items:center;background:#111;color:#fff;padding:0 .7rem 0 1.1rem;font-weight:800;text-transform:uppercase;clip-path:polygon(.8rem 0,100% 0,100% 100%,.8rem 100%,0 50%)}"
+    },
+    {
+      "name": "Pavé de support",
+      "kind": "chip",
+      "refersTo": "pave-support",
+      "description": "Support d'un motif (texte, mail, web, visuel).",
+      "html": "<span class=\"ds-pave\">Web</span>",
+      "css": ".ds-pave{display:inline-block;background:#111;color:#fff;font:700 .85rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:.3rem .45rem .25rem}"
+    },
+    {
+      "name": "Bouton Contribuer",
+      "kind": "button",
+      "refersTo": "bouton-contribuer",
+      "description": "Seule action colorée du bandeau.",
+      "html": "<a class=\"ds-contrib\" href=\"#\">Contribuer</a>",
+      "css": ".ds-contrib{background:#e8590c;color:#111;font:700 1.1rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:.35rem .6rem;text-decoration:none}.ds-contrib:hover{background:#ffc078}.ds-contrib:focus-visible{outline:3px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Filtre",
+      "kind": "custom",
+      "refersTo": "filtre-actif",
+      "description": "Groupe de boutons radio en cellules encadrées.",
+      "html": "<div class=\"ds-choix\"><span class=\"ds-on\">Tous</span><span>Fort</span><span>Moyen</span><span>Faible</span></div>",
+      "css": ".ds-choix{display:inline-flex;border:2px solid #111;font:700 1rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase}.ds-choix span{padding:.4rem .7rem .35rem;border-right:2px solid #111}.ds-choix span:last-child{border-right:0}.ds-choix span:hover{background:#f2f2f0}.ds-choix .ds-on{background:#111;color:#fff}"
+    },
+    {
+      "name": "Cartouche",
+      "kind": "card",
+      "refersTo": "cartouche",
+      "description": "Bloc encadré à en-tête noir, pour le signal et la légende.",
+      "html": "<div class=\"ds-cart\"><p class=\"ds-cart-t\">Signal</p><p>Plus fréquent avec l'IA, sans être rare chez les humains.</p></div>",
+      "css": ".ds-cart{border:4px solid #111;padding:0 1.1rem 1.1rem;width:20rem;font-family:'Atkinson Hyperlegible Next',sans-serif}.ds-cart-t{margin:0 -1.1rem .9rem;padding:.55rem 1.1rem .45rem;background:#111;color:#fff;font:800 1.3rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase}"
+    }
+  ],
+  "narrative": {
+    "northStar": "L'étiquette normalisée",
+    "overview": "Chaque motif se lit comme une étiquette énergie : rubriques fixes, filets noirs épais, échelle graduée du signal. Le cadre porte l'identité, la colonne de lecture reste calme.",
+    "keyCharacteristics": ["Blanc froid et encre noire", "Une seule rampe orange en trois paliers pour le signal", "Capitales condensées pour tout ce qui est étiquette", "Texte courant très lisible", "Aucune ombre, aucun arrondi dans l'interface"],
+    "rules": [
+      { "name": "Signal sans morale", "body": "La rampe mesure la force d'un indice : jamais de vert vers rouge.", "section": "colors" },
+      { "name": "Le cadre, pas la colonne", "body": "Les filets et capitales encadrent ; le texte courant reste en police de lecture sur blanc.", "section": "typography" }
+    ],
+    "dos": ["Réserver l'orange au signal et aux repères", "Présenter chaque exemple comme reconstitué ou anonymisé"],
+    "donts": ["Crème, serif décoratif, dégradés, verre dépoli, halos", "Bordure sur un seul côté, grilles de cartes à icônes", "Ombres dans l'interface"]
+  }
+}

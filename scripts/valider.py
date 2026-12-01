@@ -52,9 +52,11 @@ def textes_libres(doc: dict, type_doc: str) -> list[tuple[str, str]]:
     champs = []
     if type_doc == "motif":
         for i, ex in enumerate(doc.get("exemples", [])):
-            for cle in ("contenu", "version_humaine"):
+            for cle in ("contenu", "version_humaine", "alt"):
                 if cle in ex:
                     champs.append((f"exemples[{i}].{cle}", ex[cle]))
+            for j, a in enumerate(ex.get("annotations", [])):
+                champs.append((f"exemples[{i}].annotations[{j}]", a))
     else:
         for cle in ("extrait", "description", "contexte"):
             if cle in doc:
@@ -104,6 +106,9 @@ def main(racine: Path) -> int:
                         )
 
     for ident, doc in motifs.items():
+        for i, ex in enumerate(doc.get("exemples", [])):
+            if "image" in ex and not (racine / ex["image"]).is_file():
+                erreurs.append(f"motif {ident} : exemples[{i}].image introuvable ({ex['image']})")
         if not doc.get("sources") and doc.get("statut") != "propose":
             erreurs.append(f"motif {ident} : un motif sans source doit rester au statut 'propose'")
         for autre in doc.get("voir_aussi", []):

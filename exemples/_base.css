@@ -1,0 +1,25 @@
+/* Base commune des maquettes reconstituées de l'atlas.
+   Chaque maquette fait 1200 x 750 px. Les repères .m sont ajoutés par l'atlas :
+   ils ne font pas partie de la production imitée. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("_polices/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1200px; height: 750px; overflow: hidden; }
+body { position: relative; font-family: "Open Sans", Arial, sans-serif; }
+.m {
+  position: absolute; z-index: 50;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #e8590c; color: #fff; border: 3px solid #111;
+  font: 700 22px/38px "Barlow Condensed", "Roboto Condensed", Arial, sans-serif; text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+.mi {
+  display: inline-block; vertical-align: middle; margin: 0 6px 0 2px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #e8590c; color: #fff; border: 2.5px solid #111;
+  font: 700 17px/27px "Barlow Condensed", "Roboto Condensed", Arial, sans-serif; text-align: center; font-style: normal;
+  box-shadow: 0 2px 5px rgba(0,0,0,.3);
+}
+.cerne { position: absolute; z-index: 49; border: 3px solid #e8590c; border-radius: 10px; }
+.surligne { background: rgba(255, 146, 43, .32); box-shadow: 0 0 0 2px rgba(232, 89, 12, .55); border-radius: 2px; }
+.a { position: relative; }
+.a > .m { top: -20px; left: -22px; }

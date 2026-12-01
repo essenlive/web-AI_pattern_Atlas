@@ -39,7 +39,7 @@ Le `contexte` décrit un type de production, jamais qui l'a faite.
 
 - **`id`** : `<support>-<mots-cles>` en minuscules, sans accents. Il ne change plus après validation.
 - **`signal`** : `fort` seulement si le motif est quasi absent des productions humaines. En cas de doute, `faible` ou `moyen`.
-- **`exemples`** : `nature: reconstitue` ou `anonymise`. Ajoute si possible une `version_humaine`.
+- **`exemples`** : `nature: reconstitue` ou `anonymise`, avec une image (`image`, `alt`) et la légende de ses repères (`annotations`), plus une `version_humaine`. Pour une maquette reconstituée, ajoute `exemples/<id>.html` (inspire-toi des existantes) et lance `python scripts/rendre_exemples.py <id>`. Pour une capture réelle, anonymise tout : visages, noms, logos, adresses, URL.
 - **`sources`** : liens publics (articles, guides, études). Un motif sans source reste `propose`.
 - **Reprises** : reformule plutôt que copier. Pour un contenu sous CC BY-SA (Wikipédia), cite la source avec sa licence.
 

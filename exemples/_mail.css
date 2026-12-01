@@ -1,0 +1,11 @@
+/* Client mail générique, sans marque. */
+body { background: #e9edf2; }
+.fenetre { position: absolute; top: 28px; left: 40px; right: 40px; padding-bottom: 8px; background: #fff; border-radius: 10px; box-shadow: 0 6px 24px rgba(20,30,50,.18); overflow: hidden; }
+.barre { height: 46px; background: #f3f5f8; border-bottom: 1px solid #dde2e8; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+.barre i { width: 12px; height: 12px; border-radius: 50%; background: #cfd5dd; display: inline-block; }
+.barre b { margin-left: 18px; font: 600 14px "Open Sans", sans-serif; color: #44505e; }
+.entetes { padding: 22px 36px 14px; border-bottom: 1px solid #eef1f4; font-size: 15px; color: #44505e; line-height: 1.9; }
+.entetes strong { color: #1f2933; display: inline-block; width: 64px; font-weight: 600; }
+.objet { font: 700 22px "Open Sans", sans-serif; color: #1f2933; margin: 0 0 6px; }
+.corps { padding: 26px 36px; font: 16px/1.65 Arial, sans-serif; color: #1f2933; }
+.corps p { margin: 0 0 14px; }

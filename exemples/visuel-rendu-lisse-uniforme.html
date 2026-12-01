@@ -1,0 +1,18 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+body { background: radial-gradient(70% 90% at 50% 45%, #f6d9a8, #c98a52 55%, #6e4126); }
+.flou { position: absolute; border-radius: 50%; background: rgba(255, 236, 190, .45); filter: blur(6px); }
+.objet { position: absolute; left: 470px; top: 170px; width: 260px; height: 380px; border-radius: 130px 130px 60px 60px; background: radial-gradient(60% 40% at 38% 22%, #fff 0%, #ffe9c9 18%, #e8a865 55%, #9a5a2c 100%); box-shadow: 0 40px 60px rgba(60,30,10,.45); }
+.reflet { position: absolute; left: 520px; top: 200px; width: 70px; height: 160px; border-radius: 40px; background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,0)); }
+.socle { position: absolute; left: 400px; top: 540px; width: 400px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(70,35,15,.55), transparent); }
+.note { position: absolute; left: 24px; bottom: 18px; font: 600 15px "Open Sans", sans-serif; color: #fff; background: rgba(0,0,0,.45); padding: 6px 10px; border-radius: 4px; }
+</style></head><body>
+<div class="flou" style="left:90px;top:90px;width:120px;height:120px"></div>
+<div class="flou" style="left:960px;top:130px;width:160px;height:160px"></div>
+<div class="flou" style="left:1010px;top:470px;width:90px;height:90px"></div>
+<div class="flou" style="left:160px;top:520px;width:70px;height:70px"></div>
+<div class="socle"></div><div class="objet"></div><div class="reflet"></div>
+<span class="m" style="left:450px;top:150px">1</span>
+<span class="m" style="left:940px;top:110px">2</span>
+<span class="m" style="left:580px;top:60px">3</span>
+<div class="note">Illustration schématique reconstituée</div>
+</body></html>

@@ -14,9 +14,15 @@ antidote: >-
   remplissage.
 exemples:
   - nature: reconstitue
+    image: medias/web-texte-en-degrade-01.webp
+    alt: "Page d'accueil où le titre et les chiffres clés sont remplis de dégradés de couleur."
+    annotations:
+      - "Seconde ligne du titre remplie d'un dégradé rose vers violet."
+      - "Chiffres clés en dégradé orange vers rouge, sans source."
     contenu: >-
       « Construisez le futur, aujourd'hui. » en 72 px, rempli d'un dégradé rose
       vers violet.
+    version_humaine: "Titre en noir, en gras, sur deux lignes. Les chiffres clés, s'ils sont réels, sont en noir et accompagnés de leur source et de leur date."
 sources:
   - titre: "Impeccable, anti-patterns (couleur)"
     url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns

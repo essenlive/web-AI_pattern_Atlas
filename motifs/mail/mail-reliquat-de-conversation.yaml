@@ -17,9 +17,16 @@ antidote: >-
   logent ces restes.
 exemples:
   - nature: reconstitue
+    image: medias/mail-reliquat-de-conversation-01.webp
+    alt: "Mail commercial qui commence par la réponse du chatbot et garde ses champs à remplir."
+    annotations:
+      - "« Bien sûr ! Voici une proposition... » : la phrase adressée à l'utilisateur du chatbot."
+      - "« [Prénom] », « [Votre nom] » : champs jamais remplis."
+      - "Offre d'ajuster le ton : la fin de la réponse du chatbot, copiée avec le reste."
     contenu: >-
       Bien sûr ! Voici une proposition de mail : Bonjour [Prénom], je me permets
       de revenir vers vous concernant notre échange...
+    version_humaine: "Bonjour Mme Martin, je reviens vers vous après notre échange de mardi. Je vous envoie le devis jeudi, comme convenu. Bien cordialement, Paul."
 sources:
   - titre: "Wikipedia: Signs of AI writing (WikiProject AI Cleanup)"
     url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing

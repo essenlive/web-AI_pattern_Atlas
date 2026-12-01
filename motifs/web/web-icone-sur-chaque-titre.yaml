@@ -12,9 +12,15 @@ antidote: >-
   N'utiliser une icône que si elle aide à reconnaître ou à naviguer.
 exemples:
   - nature: reconstitue
+    image: medias/web-icone-sur-chaque-titre-01.webp
+    alt: "Section de quatre arguments, chacun coiffé d'une icône dans un carré bleu clair."
+    annotations:
+      - "Icône éclair au-dessus de « Performance » : elle n'apporte aucune information."
+      - "Même tuile d'icône au-dessus de chaque titre."
     contenu: >-
       Icône éclair dans un carré violet clair, puis « Performance », puis deux
       lignes de texte.
+    version_humaine: "Les quatre arguments en liste, sans icône, chacun commençant par un fait vérifiable (« Livraison en 48 h dans toute l'Île-de-France »)."
 sources:
   - titre: "Impeccable, anti-patterns (typographie)"
     url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns

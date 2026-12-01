@@ -13,9 +13,15 @@ antidote: >-
   Distinguer un encadré par l'espace, le fond ou la typographie.
 exemples:
   - nature: reconstitue
+    image: medias/web-bordure-laterale-epaisse-01.webp
+    alt: "Page de guide où chaque encadré à coins arrondis porte une bordure colorée épaisse à gauche."
+    annotations:
+      - "Encadré « Astuce » : fond pastel et bordure violette sur le seul côté gauche."
+      - "Même traitement pour « Attention », en orange."
     contenu: >-
       Encadré « Astuce » fond gris clair, border-radius 12px, border-left 4px
       violet.
+    version_humaine: "Encadrés distingués par un fond légèrement teinté sur toute la surface, ou par un intitulé en gras devant le texte, sans bordure sur un seul côté."
 sources:
   - titre: "Impeccable, anti-patterns (détails visuels)"
     url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns

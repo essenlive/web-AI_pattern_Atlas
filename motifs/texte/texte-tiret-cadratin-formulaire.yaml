@@ -18,9 +18,16 @@ antidote: >-
   ou couper en deux phrases.
 exemples:
   - nature: reconstitue
+    image: medias/texte-tiret-cadratin-formulaire-01.webp
+    alt: "Newsletter où les tirets longs à l'anglaise remplacent virgules et deux-points à chaque phrase."
+    annotations:
+      - "Tiret long avant une chute (« et il fonctionne »)."
+      - "Tiret long pour créer un effet d'attente."
+      - "Incise entre deux tirets longs, là où des parenthèses ou deux-points suffiraient."
     contenu: >-
       Le prototype est prêt [tiret cadratin] et il fonctionne. Le résultat ? Un
       gain de temps [tiret cadratin] considérable.
+    version_humaine: "Le prototype est prêt et il fonctionne : nous gagnons environ deux heures par commande. Nous avons testé trois matériaux (bois, métal, carton) avant de choisir le carton."
 sources:
   - titre: "Wikipedia: Signs of AI writing (WikiProject AI Cleanup)"
     url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing

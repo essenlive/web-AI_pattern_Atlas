@@ -26,6 +26,8 @@ const motifs = defineCollection({
         nature: z.enum(["reconstitue", "anonymise"]),
         contenu: z.string().optional(),
         image: z.string().optional(),
+        alt: z.string().optional(),
+        annotations: z.array(z.string()).optional(),
         version_humaine: z.string().optional(),
       }),
     ),

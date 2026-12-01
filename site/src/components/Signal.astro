@@ -1,12 +1,56 @@
 ---
-import { ORDRE_SIGNAL } from "../lib";
-interface Props { niveau: "faible" | "moyen" | "fort" }
-const { niveau } = Astro.props;
-const n = ORDRE_SIGNAL[niveau];
+// Échelle graduée façon étiquette normalisée. "grande" : trois flèches empilées
+// de longueur croissante et un curseur noir sur le palier du motif.
+// "petite" : trois paliers en ligne, celui du motif est le seul en couleur.
+import { NIVEAUX, ORDRE_SIGNAL, T, type Niveau } from "../lib";
+interface Props { niveau?: Niveau; taille?: "grande" | "petite" }
+const { niveau, taille = "petite" } = Astro.props;
 ---
-<span class={`signal signal-${niveau}`} title={`Signal ${niveau}`}>
-  <span class="jauge" aria-hidden="true">
-    {[1, 2, 3].map((i) => <span class={i <= n ? "plein" : ""}></span>)}
+{taille === "grande" ? (
+  <div class="echelle" role="img" aria-label={niveau ? `${T.signal} ${niveau} : ${T.niveaux[niveau]}` : T.signalAide}>
+    {NIVEAUX.map((n) => (
+      <div class={`palier p-${n}${niveau === n ? " actif" : ""}`} style={`--rang:${ORDRE_SIGNAL[n]}`}>
+        <span class="barre"><span class="lib">{n}</span></span>
+        {niveau === n && <span class="curseur"><span>{n}</span></span>}
+      </div>
+    ))}
+  </div>
+) : (
+  <span class="mini" title={niveau ? T.niveaux[niveau] : undefined}>
+    <span class="paliers" aria-hidden="true">
+      {NIVEAUX.map((n) => <span class={`pm p-${n}${niveau === n ? " actif" : ""}`}></span>)}
+    </span>
+    <span class="mot">{niveau}</span>
   </span>
-  {niveau}
-</span>
+)}
+
+<style>
+  .echelle { display: grid; gap: 5px; width: 100%; max-width: 22rem; }
+  .palier { display: flex; align-items: center; gap: 4px; }
+  .barre {
+    --long: calc(26% + var(--rang) * 15%);
+    flex: none;
+    width: var(--long); height: 2.1rem; display: flex; align-items: center; padding-left: 0.6rem;
+    background: var(--c); clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 50%, calc(100% - 0.9rem) 100%, 0 100%);
+    font: 700 1.05rem/1 var(--condense); text-transform: uppercase; letter-spacing: 0.03em; color: var(--encre);
+  }
+  .palier:not(.actif) .barre { background: var(--c-pale); color: var(--texte-2); }
+  .curseur {
+    flex: none;
+    height: 2.1rem; display: flex; align-items: center; background: var(--encre); color: #fff;
+    padding: 0 0.7rem 0 1.1rem; clip-path: polygon(0.8rem 0, 100% 0, 100% 100%, 0.8rem 100%, 0 50%);
+    font: 800 1.15rem/1 var(--condense); text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .p-faible { --c: var(--s1); --c-pale: #fff1df; }
+  .p-moyen { --c: var(--s2); --c-pale: #ffe3c8; }
+  .p-fort { --c: var(--s3); --c-pale: #fdd5bf; }
+
+  .mini { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .paliers { display: inline-flex; align-items: end; gap: 2px; }
+  .pm { width: 0.55rem; background: var(--gris-clair); }
+  .pm.p-faible { height: 0.55rem; }
+  .pm.p-moyen { height: 0.85rem; }
+  .pm.p-fort { height: 1.15rem; }
+  .pm.actif { background: var(--c); outline: 1.5px solid var(--encre); }
+  .mot { font: 700 0.95rem/1 var(--condense); text-transform: uppercase; letter-spacing: 0.04em; }
+</style>

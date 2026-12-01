@@ -27,8 +27,11 @@ observations/<id>.yaml          occurrences anonymes d'un ou plusieurs motifs
 schema/                         schémas JSON (motif, observation)
 scripts/valider.py              validation (schéma, références, données identifiantes)
 scripts/classement.py           calcul du classement à partir des votes
+scripts/rendre_exemples.py      rendu des maquettes en images WebP
 data/classement.json            classement généré, ne pas éditer à la main
-medias/                         images anonymisées ou recréées
+exemples/                       maquettes HTML reconstituées, source des images d'exemple
+medias/                         images d'exemple (rendues depuis exemples/, ou anonymisées)
+PRODUCT.md, DESIGN.md           contexte produit et système visuel (méthode Impeccable)
 ```
 
 ## Le vote et le classement
@@ -53,6 +56,16 @@ https://essenlive.github.io/web-AI_pattern_Atlas/
 ```bash
 cd site && npm install && npm run dev
 ```
+
+## Les exemples
+
+Chaque motif est illustré par une maquette reconstituée (`exemples/<id>.html`) : une production imaginaire, sans marque ni personne réelles, qui exhibe le motif. Des repères numérotés pointent les indices, et la fiche les légende (`annotations`). Le rendu en image se fait avec :
+
+```bash
+pip install playwright && python scripts/rendre_exemples.py [id ...]
+```
+
+L'identité visuelle du site a été construite avec [Impeccable](https://impeccable.style) : voir `PRODUCT.md`, `DESIGN.md` et `.impeccable/`.
 
 ## Utilisation locale
 

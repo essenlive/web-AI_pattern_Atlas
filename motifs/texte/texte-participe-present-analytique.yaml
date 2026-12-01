@@ -18,6 +18,12 @@ antidote: >-
   part, attribuée à quelqu'un ou appuyée sur un fait.
 exemples:
   - nature: reconstitue
+    image: medias/texte-participe-present-analytique-01.webp
+    alt: "Article sur la rénovation d'une place, où chaque fait est suivi d'une interprétation au participe présent."
+    annotations:
+      - "« témoignant ainsi de... » : interprétation accrochée en fin de phrase."
+      - "« soulignant l'importance... » : même procédé après les trente arbres."
+      - "« reflétant une volonté... » : troisième fois dans le même paragraphe."
     contenu: >-
       La mairie a rénové la place en 2024, témoignant ainsi de son engagement
       envers un urbanisme plus humain.

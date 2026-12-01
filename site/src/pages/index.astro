@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Signal from "../components/Signal.astro";
-import { lien, ORDRE_SIGNAL, DEPOT } from "../lib";
+import { lien, fichier, ORDRE_SIGNAL, DEPOT, NIVEAUX, T } from "../lib";
 
 const motifs = (await getCollection("motifs"))
   .map((m) => m.data)
@@ -11,65 +11,87 @@ const motifs = (await getCollection("motifs"))
 const supports = ["texte", "mail", "web", "visuel", "video", "audio"].filter((s) =>
   motifs.some((m) => m.supports.includes(s as never)),
 );
+const parNiveau = Object.fromEntries(NIVEAUX.map((n) => [n, motifs.filter((m) => m.signal === n).length]));
 ---
 <Base>
-  <h1>Les motifs récurrents des productions issues d'IA générative</h1>
-  <p class="chapo">
-    Textes, mails, sites, affiches : un référentiel ouvert pour apprendre à reconnaître ce que les outils
-    d'IA générative laissent derrière eux, et pour produire moins générique.
-  </p>
-  <aside class="avertissement">
-    <p>
-      <strong>Un motif n'est pas une preuve.</strong> La plupart existaient avant l'IA, chez des humains : chaque fiche le dit.
-      Ce site est éducatif. Il ne publie aucun exemple réel identifiable et ne sert pas à désigner qui utilise l'IA.
-      <a href={lien("a-propos")}>En savoir plus</a>.
-    </p>
-  </aside>
+  <section class="ouverture">
+    <div class="intro">
+      <h1>Repérer les motifs de l'IA générative</h1>
+      <p class="chapo">
+        Textes, mails, sites, affiches : {motifs.length} motifs récurrents, chacun avec un exemple annoté,
+        sa fréquence chez les humains et un antidote.
+      </p>
+      <p class="rappel">
+        <strong>Un motif n'est pas une preuve.</strong> La plupart existaient avant l'IA. Ce site est éducatif :
+        il ne désigne personne. <a href={lien("a-propos")}>Pourquoi et comment</a>.
+      </p>
+    </div>
+    <details class="lecture" open>
+      <summary><h2>Comment lire l'étiquette</h2><span class="resume" aria-hidden="true"><span class="pastille p-faible"></span><span class="pastille p-moyen"></span><span class="pastille p-fort"></span></span></summary>
+      <p>Chaque motif porte un <strong>signal</strong> : sa force comme indice d'IA générative.</p>
+      <Signal taille="grande" niveau="moyen" />
+      <dl>
+        {NIVEAUX.slice().reverse().map((n) => (
+          <div><dt><span class={`pastille p-${n}`}></span>{n}</dt><dd>{T.niveaux[n]} <span class="nb">({parNiveau[n]})</span></dd></div>
+        ))}
+      </dl>
+    </details>
+  </section>
 
-  <section aria-labelledby="titre-liste">
+  <section aria-labelledby="titre-liste" class="catalogue">
     <div class="barre">
-      <h2 id="titre-liste">{motifs.length} motifs</h2>
+      <h2 id="titre-liste">Les motifs</h2>
       <form class="filtres" aria-label="Filtrer les motifs">
         <fieldset>
           <legend>Support</legend>
-          <label><input type="radio" name="support" value="" checked /> tous</label>
-          {supports.map((s) => <label><input type="radio" name="support" value={s} /> {s}</label>)}
+          <div class="choix">
+            <label><input type="radio" name="support" value="" checked /><span>Tous</span></label>
+            {supports.map((s) => <label><input type="radio" name="support" value={s} /><span>{s}</span></label>)}
+          </div>
         </fieldset>
         <fieldset>
           <legend>Signal</legend>
-          <label><input type="radio" name="signal" value="" checked /> tous</label>
-          <label><input type="radio" name="signal" value="fort" /> fort</label>
-          <label><input type="radio" name="signal" value="moyen" /> moyen</label>
-          <label><input type="radio" name="signal" value="faible" /> faible</label>
+          <div class="choix">
+            <label><input type="radio" name="signal" value="" checked /><span>Tous</span></label>
+            {NIVEAUX.slice().reverse().map((n) => <label><input type="radio" name="signal" value={n} /><span>{n}</span></label>)}
+          </div>
         </fieldset>
       </form>
     </div>
-    <p class="compteur discret" aria-live="polite"></p>
+    <p class="compteur" aria-live="polite"></p>
 
-    <ol class="liste">
-      {motifs.map((m) => (
-        <li data-supports={m.supports.join(" ")} data-signal={m.signal}>
-          <a class="ligne" href={lien(`motifs/${m.id}`)}>
-            <span class="t">{m.titre}</span>
-            <span class="d discret">{m.description.length > 150 ? m.description.slice(0, 147).trimEnd() + "..." : m.description}</span>
-            <span class="meta">
-              <Signal niveau={m.signal} />
-              <span class="supports">{m.supports.map((s) => <span class="etiquette">{s}</span>)}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ol>
-    <p class="discret">
-      Il manque un motif ? <a href={`${DEPOT}/issues/new?template=proposer-motif.yml`}>Le proposer</a>.
+    <ul class="liste">
+      {motifs.map((m) => {
+        const ex = m.exemples.find((e) => e.image);
+        return (
+          <li data-supports={m.supports.join(" ")} data-signal={m.signal}>
+            <a class="ligne" href={lien(`motifs/${m.id}`)}>
+              {ex?.image ? <img src={fichier(ex.image)} alt="" width="240" height="150" loading="lazy" decoding="async" /> : <span class="vide"></span>}
+              <span class="corps">
+                <span class="t">{m.titre}</span>
+                <span class="d">{m.description.length > 160 ? m.description.slice(0, 157).trimEnd() + "..." : m.description}</span>
+                <span class="supports">{m.supports.map((s) => <span class="pave">{s}</span>)}</span>
+              </span>
+              <span class="sig"><Signal niveau={m.signal} /></span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="aucun" hidden>Aucun motif ne correspond à ces filtres.</p>
+    <p class="proposer">
+      Il manque un motif ? <a href={`${DEPOT}/issues/new?template=proposer-motif.yml`}>Proposer un motif</a> sur GitHub.
     </p>
   </section>
 </Base>
 
 <script>
+  // Sur petit écran, l'explication de l'étiquette est repliée pour laisser voir la liste.
+  if (matchMedia("(max-width: 60rem)").matches) document.querySelector(".lecture")?.removeAttribute("open");
   const form = document.querySelector<HTMLFormElement>(".filtres")!;
   const items = [...document.querySelectorAll<HTMLLIElement>(".liste > li")];
   const compteur = document.querySelector<HTMLParagraphElement>(".compteur")!;
+  const aucun = document.querySelector<HTMLParagraphElement>(".aucun")!;
   function appliquer() {
     const d = new FormData(form);
     const support = String(d.get("support") || "");
@@ -80,37 +102,90 @@ const supports = ["texte", "mail", "web", "visuel", "video", "audio"].filter((s)
       li.hidden = !ok;
       if (ok) n++;
     }
-    compteur.textContent = support || signal ? `${n} motif${n > 1 ? "s" : ""} affiché${n > 1 ? "s" : ""}` : "";
+    aucun.hidden = n > 0;
+    compteur.textContent = support || signal ? `${n} motif${n > 1 ? "s" : ""} sur ${items.length}` : "";
   }
   form.addEventListener("change", appliquer);
 </script>
 
 <style>
-  .avertissement { margin: 1.75rem 0 0; padding: 0.9rem 1rem; background: var(--papier-2); max-width: 46rem; }
-  .avertissement p { margin: 0; }
-  .barre { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; border-bottom: 1px solid var(--encre); margin-top: 2.5rem; padding-bottom: 0.6rem; }
-  .barre h2 { margin: 0; }
-  .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
-  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 0.8rem; align-items: baseline; font-size: 0.9rem; }
-  legend { float: left; margin-right: 0.6rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--encre-douce); }
-  label { cursor: pointer; }
-  input[type="radio"] { accent-color: var(--rouille); }
-  .compteur { min-height: 1.4em; margin: 0.4rem 0 0; font-size: 0.9rem; }
-  .liste { list-style: none; margin: 0; padding: 0; counter-reset: m; }
-  .liste li { border-bottom: 1px solid var(--filet); counter-increment: m; }
-  .ligne {
-    display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; grid-template-areas: "n t meta" "n d meta";
-    column-gap: 1rem; padding: 0.9rem 0.25rem; text-decoration: none;
+  .ouverture { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 1fr); gap: 2rem 4rem; align-items: start; padding-bottom: 1.75rem; border-bottom: 6px solid var(--encre); }
+  .intro h1 { max-width: 17ch; margin-top: 2.25rem; font-size: clamp(2.4rem, 5vw, 3.9rem); }
+  .rappel { margin: 1.5rem 0 0; max-width: 36rem; font-size: 1rem; }
+  .lecture { margin-top: 2.4rem; border: 4px solid var(--encre); padding: 0 1.1rem 1.1rem; }
+  .lecture summary { list-style: none; cursor: pointer; margin: 0 -1.1rem 0.9rem; padding: 0.55rem 1.1rem 0.45rem; background: var(--encre); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+  .lecture summary::-webkit-details-marker { display: none; }
+  .resume { display: none; gap: 3px; margin-left: auto; margin-right: 0.8rem; align-items: end; }
+  .lecture:not([open]) .resume { display: inline-flex; }
+  .resume .pastille:nth-child(1) { height: 0.6rem; } .resume .pastille:nth-child(2) { height: 0.9rem; } .resume .pastille:nth-child(3) { height: 1.2rem; }
+  .resume .pastille { width: 0.7rem; outline: 1.5px solid #fff; }
+  .lecture summary::after { content: ""; width: 0.7rem; height: 0.7rem; border-right: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(45deg) translateY(-3px); }
+  .lecture[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .lecture:not([open]) { padding-bottom: 0; }
+  .lecture:not([open]) summary { margin-bottom: 0; }
+  .lecture h2 { margin: 0; font-size: 1.3rem; }
+  .lecture p { margin: 0 0 0.9rem; font-size: 0.98rem; }
+  .lecture dl { margin: 1rem 0 0; display: grid; gap: 0.5rem; border-top: 2px solid var(--encre); padding-top: 0.8rem; }
+  .lecture dl div { display: grid; grid-template-columns: 5.2rem 1fr; gap: 0.6rem; font-size: 0.93rem; line-height: 1.35; }
+  .lecture dt { font: 700 1.05rem/1.2 var(--condense); text-transform: uppercase; display: flex; gap: 0.4rem; align-items: center; }
+  .lecture dd { margin: 0; color: var(--texte-2); }
+  .nb { white-space: nowrap; }
+  .pastille { width: 0.8rem; height: 0.8rem; background: var(--c); outline: 1.5px solid var(--encre); }
+  .p-faible { --c: var(--s1); } .p-moyen { --c: var(--s2); } .p-fort { --c: var(--s3); }
+
+  .barre { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.75rem; }
+  .barre h2 { margin: 0; font-size: 2.4rem; }
+  .filtres { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; align-items: center; gap: 0.6rem; }
+  legend { float: left; font: 700 1rem/1 var(--condense); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.5rem; padding-top: 0.55rem; }
+  .choix { display: flex; flex-wrap: wrap; border: 2px solid var(--encre); }
+  .choix label { position: relative; cursor: pointer; }
+  .choix input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .choix span { display: block; padding: 0.4rem 0.7rem 0.35rem; font: 700 1rem/1 var(--condense); text-transform: uppercase; letter-spacing: 0.04em; border-right: 2px solid var(--encre); }
+  .choix label:last-child span { border-right: 0; }
+  .choix label:hover span { background: var(--gris-fond); }
+  .choix input:checked + span { background: var(--encre); color: #fff; }
+  .choix input:focus-visible + span { outline: 3px solid var(--s3); outline-offset: -5px; }
+  .compteur:empty { display: none; }
+  .compteur { margin: 0.75rem 0 0; font-size: 0.95rem; color: var(--texte-2); }
+
+  .liste { list-style: none; margin: 0.5rem 0 0; padding: 0; border-top: 4px solid var(--encre); }
+  .liste li { border-bottom: 2px solid var(--encre); }
+  .ligne { display: grid; grid-template-columns: 12rem minmax(0, 1fr) 8.5rem; gap: 1.5rem; align-items: center; padding: 1rem 0.25rem; text-decoration: none; }
+  .ligne img, .vide { width: 12rem; height: 7.5rem; object-fit: cover; object-position: top left; border: 2px solid var(--encre); display: block; background: var(--gris-fond); }
+  .ligne:hover { background: var(--gris-fond); }
+  .ligne:hover .t { text-decoration: underline; text-decoration-color: var(--s3); text-decoration-thickness: 3px; }
+  .corps { display: grid; gap: 0.35rem; }
+  .t { font: 800 1.6rem/1.05 var(--condense); }
+  .d { font-size: 0.97rem; color: var(--texte-2); max-width: 46rem; }
+  .supports { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.2rem; }
+  .sig { justify-self: end; }
+  .aucun { padding: 1.5rem 0; font-size: 1.05rem; }
+  .proposer { margin-top: 1.5rem; }
+
+  @media (max-width: 60rem) {
+    .ouverture { grid-template-columns: 1fr; }
+    .lecture { margin-top: 0; max-width: 30rem; }
   }
-  .ligne::before { content: counter(m, decimal-leading-zero); grid-area: n; font-family: var(--mono); font-size: 0.8rem; color: var(--encre-douce); padding-top: 0.3rem; }
-  .ligne:hover { background: var(--papier-2); color: inherit; }
-  .ligne:hover .t { text-decoration: underline; text-decoration-color: var(--rouille); }
-  .t { grid-area: t; font-family: var(--titre); font-size: 1.15rem; font-weight: 600; }
-  .d { grid-area: d; font-size: 0.93rem; max-width: 44rem; }
-  .meta { grid-area: meta; display: flex; flex-direction: column; align-items: end; gap: 0.35rem; padding-top: 0.25rem; }
-  .supports { display: flex; gap: 0.25rem; flex-wrap: wrap; justify-content: end; }
-  @media (max-width: 40rem) {
-    .ligne { grid-template-columns: 1.75rem minmax(0, 1fr); grid-template-areas: "n t" "n d" "n meta"; }
-    .meta { flex-direction: row; align-items: center; justify-content: start; margin-top: 0.4rem; }
+  @media (max-width: 42rem) {
+    .ligne { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.9rem; align-items: start; }
+    .ligne img, .vide { width: 6.5rem; height: 4.1rem; }
+    .sig { grid-column: 2; justify-self: start; }
+    .t { font-size: 1.35rem; }
+    .d { display: none; }
+    .barre { margin-top: 1.25rem; gap: 0.6rem; }
+    .barre h2 { font-size: 1.9rem; }
+    .filtres { gap: 0.5rem; width: 100%; }
+    fieldset { width: 100%; }
+    .choix { min-width: 0; flex: 1; }
+    legend { min-width: 4.2rem; margin-right: 0.25rem; }
+    .choix { flex-wrap: wrap; }
+    .choix label { flex: 1 1 auto; }
+    .choix span { text-align: center; }
+    .choix label span { border-bottom: 0; }
+    .choix span { padding: 0.4rem 0.5rem 0.35rem; white-space: nowrap; }
+    .intro h1 { margin-top: 1.25rem; margin-bottom: 0.75rem; }
+    .rappel { margin-top: 0.9rem; font-size: 0.95rem; }
+    .ouverture { gap: 1.25rem; padding-bottom: 1.25rem; }
   }
 </style>

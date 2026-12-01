@@ -17,9 +17,16 @@ antidote: >-
   Composer tout le texte dans un logiciel de mise en page, par-dessus l'image.
 exemples:
   - nature: reconstitue
+    image: medias/visuel-pseudo-glyphes-01.webp
+    alt: "Affiche de festival au titre net, dont les noms d'artistes sont des tracés qui imitent des lettres."
+    annotations:
+      - "Lignes de « programme » en pseudo-lettres illisibles."
+      - "Mentions en bas d'affiche, elles aussi en pseudo-lettres."
+      - "Contraste révélateur : le titre principal, lui, est parfaitement lisible."
     contenu: >-
       Affiche de festival : le nom du festival est net, mais les noms des groupes
       en bas sont une suite de caractères illisibles.
+    version_humaine: "Même affiche, avec le nom des groupes, les lieux et les horaires composés dans un logiciel de mise en page, parfaitement lisibles."
 sources: []
 statut: propose
 observe_depuis: 2022-08

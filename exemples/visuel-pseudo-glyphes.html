@@ -1,0 +1,42 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+body { background: #2a2320; }
+.affiche { position: absolute; left: 330px; top: 20px; width: 540px; height: 710px; background: linear-gradient(180deg, #f2b45a, #d9612b 60%, #7a2a2a); overflow: hidden; border-radius: 2px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.soleil { position: absolute; left: 150px; top: 120px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff2c4, #ffcf6b 60%, #f08a3a); }
+.collines { position: absolute; bottom: 0; left: 0; right: 0; height: 330px; background: radial-gradient(120% 80% at 30% 100%, #3d1f2e 50%, transparent 51%), radial-gradient(120% 90% at 85% 100%, #55253a 50%, transparent 51%); }
+.titre { position: absolute; top: 34px; left: 0; right: 0; text-align: center; font: 800 50px/1 "Montserrat", Arial, sans-serif; color: #2b1220; letter-spacing: .02em; }
+.date { position: absolute; top: 106px; left: 0; right: 0; text-align: center; font: 700 22px "Montserrat", Arial, sans-serif; color: #2b1220; }
+svg.g { position: absolute; left: 0; width: 540px; }
+</style></head><body>
+<div class="affiche">
+  <div class="soleil"></div><div class="collines"></div>
+  <div class="titre">FESTIVAL SOLEIL</div>
+  <div class="date">12 · 13 · 14 JUILLET</div>
+  <svg class="g" id="l1" style="top:430px" height="60"></svg>
+  <svg class="g" id="l2" style="top:500px" height="60"></svg>
+  <svg class="g" id="l3" style="top:570px" height="60"></svg>
+  <svg class="g" id="l4" style="top:650px" height="40"></svg>
+</div>
+<span class="m" style="left:300px;top:448px">1</span>
+<span class="m" style="left:300px;top:655px">2</span>
+<span class="m" style="left:880px;top:50px">3</span>
+<script>
+  // Pseudo-lettres : des tracés qui ressemblent à des caractères sans en être.
+  let s = 7;
+  const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  function ligne(id, n, h, coul) {
+    const svg = document.getElementById(id);
+    const w = 540, larg = n * h * 0.62, x0 = (w - larg) / 2;
+    let d = "";
+    for (let i = 0; i < n; i++) {
+      if (r() < 0.12) continue;
+      const x = x0 + i * h * 0.62, y = 8, k = h * 0.75;
+      const p = () => [x + r() * k * 0.7, y + r() * k];
+      const [a, b] = p(), [c, e] = p(), [f, g] = p();
+      d += `M${a},${b} Q${c},${e} ${f},${g} `;
+      if (r() < 0.6) { const [hx, hy] = p(); d += `L${hx},${hy} `; }
+    }
+    svg.innerHTML = `<path d="${d}" fill="none" stroke="${coul}" stroke-width="${h / 9}" stroke-linecap="round"/>`;
+  }
+  ligne("l1", 22, 40, "#fbe7c6"); ligne("l2", 18, 40, "#fbe7c6"); ligne("l3", 20, 40, "#fbe7c6"); ligne("l4", 34, 24, "#f3c9a0");
+</script>
+</body></html>

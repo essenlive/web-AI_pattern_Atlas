@@ -5,33 +5,66 @@
   "description": "Un motif récurrent observé dans les productions issues d'IA générative. Un fichier YAML par motif, nommé <id>.yaml.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "titre", "supports", "description", "signal", "prevalence_humaine", "antidote", "exemples", "sources", "statut", "auteurs", "cree_le"],
+  "required": [
+    "id",
+    "titre",
+    "supports",
+    "description",
+    "signal",
+    "prevalence_humaine",
+    "antidote",
+    "exemples",
+    "sources",
+    "statut",
+    "auteurs",
+    "cree_le"
+  ],
   "properties": {
     "id": {
       "description": "Identifiant stable, jamais modifié après validation. Préfixe = support principal.",
       "type": "string",
       "pattern": "^(texte|mail|web|visuel|video|audio)-[a-z0-9]+(-[a-z0-9]+)*$"
     },
-    "titre": { "type": "string", "minLength": 3, "maxLength": 80 },
+    "titre": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
     "supports": {
       "description": "Supports où le motif apparaît.",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "enum": ["texte", "mail", "web", "visuel", "video", "audio"] }
+      "items": {
+        "enum": [
+          "texte",
+          "mail",
+          "web",
+          "visuel",
+          "video",
+          "audio"
+        ]
+      }
     },
     "categorie": {
       "description": "Regroupement libre à l'intérieur d'un support (ex. ton, structure, couleur, mise en page).",
       "type": "string"
     },
-    "description": { "type": "string", "minLength": 20 },
+    "description": {
+      "type": "string",
+      "minLength": 20
+    },
     "pourquoi": {
       "description": "Hypothèse sur la raison pour laquelle les modèles produisent ce motif.",
       "type": "string"
     },
     "signal": {
       "description": "Force du motif comme indice d'IA. faible = très répandu aussi chez les humains ; fort = quasi exclusif à l'IA.",
-      "enum": ["faible", "moyen", "fort"]
+      "enum": [
+        "faible",
+        "moyen",
+        "fort"
+      ]
     },
     "prevalence_humaine": {
       "description": "Où et à quelle fréquence ce motif existait déjà avant l'IA générative. Champ obligatoire : c'est ce qui évite les faux procès.",
@@ -50,18 +83,58 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["nature"],
+        "required": [
+          "nature"
+        ],
         "properties": {
-          "nature": { "enum": ["reconstitue", "anonymise"] },
-          "contenu": { "type": "string" },
-          "image": {
-            "description": "Chemin relatif vers une image dans medias/, anonymisée ou recréée.",
-            "type": "string",
-            "pattern": "^medias/[a-z0-9._/-]+$"
+          "nature": {
+            "enum": [
+              "reconstitue",
+              "anonymise"
+            ]
           },
-          "version_humaine": { "description": "La même idée écrite ou dessinée sans le motif.", "type": "string" }
+          "contenu": {
+            "type": "string"
+          },
+          "image": {
+            "description": "Chemin relatif vers une image dans medias/, recréée (voir exemples/) ou anonymisée.",
+            "type": "string",
+            "pattern": "^medias/[a-z0-9._/-]+\\.(webp|png|jpg|svg)$"
+          },
+          "version_humaine": {
+            "description": "La même idée écrite ou dessinée sans le motif.",
+            "type": "string"
+          },
+          "alt": {
+            "description": "Texte alternatif décrivant l'image pour les lecteurs d'écran.",
+            "type": "string",
+            "minLength": 10
+          },
+          "annotations": {
+            "description": "Légende des repères numérotés posés sur l'image, dans l'ordre : l'entrée 1 explique le repère 1.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         },
-        "anyOf": [ { "required": ["contenu"] }, { "required": ["image"] } ]
+        "anyOf": [
+          {
+            "required": [
+              "contenu"
+            ]
+          },
+          {
+            "required": [
+              "image"
+            ]
+          }
+        ],
+        "dependentRequired": {
+          "image": [
+            "alt"
+          ]
+        }
       }
     },
     "sources": {
@@ -70,17 +143,33 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["titre", "url"],
+        "required": [
+          "titre",
+          "url"
+        ],
         "properties": {
-          "titre": { "type": "string" },
-          "url": { "type": "string", "format": "uri", "pattern": "^https://" },
-          "licence": { "type": "string" }
+          "titre": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "licence": {
+            "type": "string"
+          }
         }
       }
     },
     "statut": {
       "description": "propose = en attente de relecture ; valide = relu et sourcé ; conteste = débat ouvert ; obsolete = les modèles actuels ne le produisent plus.",
-      "enum": ["propose", "valide", "conteste", "obsolete"]
+      "enum": [
+        "propose",
+        "valide",
+        "conteste",
+        "obsolete"
+      ]
     },
     "observe_depuis": {
       "description": "Mois approximatif d'apparition (AAAA-MM). Les motifs évoluent avec les modèles.",
@@ -91,21 +180,38 @@
       "description": "Numéro de l'issue GitHub servant de bureau de vote pour ce motif.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["issue"],
-      "properties": { "issue": { "type": "integer", "minimum": 1 } }
+      "required": [
+        "issue"
+      ],
+      "properties": {
+        "issue": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
     },
     "voir_aussi": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "auteurs": {
       "description": "Identifiants GitHub des contributeurs.",
       "type": "array",
       "minItems": 1,
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
-    "cree_le": { "type": "string", "format": "date" },
-    "modifie_le": { "type": "string", "format": "date" }
+    "cree_le": {
+      "type": "string",
+      "format": "date"
+    },
+    "modifie_le": {
+      "type": "string",
+      "format": "date"
+    }
   }
 }

@@ -1,0 +1,9 @@
+.impeccable/review/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/config.local.json
+site/node_modules/
+site/dist/
+site/.astro/
+site/public/medias/
+__pycache__/

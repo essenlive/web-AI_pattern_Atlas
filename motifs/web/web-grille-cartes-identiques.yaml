@@ -18,9 +18,15 @@ antidote: >-
   de place qu'une secondaire. Montrer le produit plutôt qu'une icône.
 exemples:
   - nature: reconstitue
+    image: medias/web-grille-cartes-identiques-01.webp
+    alt: "Section « fonctionnalités » de six cartes identiques : icône dans un carré pastel, titre d'un mot, deux lignes de texte."
+    annotations:
+      - "Grille de six cartes de même taille et de même structure."
+      - "Chaque carte : icône dans un carré arrondi, un mot, une phrase générique."
     contenu: >-
       Trois cartes blanches à coins arrondis et ombre portée : « Rapide »,
       « Sécurisé », « Évolutif », chacune avec une icône dans un cercle pastel.
+    version_humaine: "Une seule fonctionnalité mise en avant avec une capture du produit, puis trois autres en liste, chacune avec une phrase concrète sur ce qu'elle change pour l'utilisateur."
 sources:
   - titre: "Impeccable, anti-patterns (mise en page)"
     url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns

@@ -13,9 +13,16 @@ antidote: >-
   chaque ombre par une hiérarchie réelle.
 exemples:
   - nature: reconstitue
+    image: medias/web-glassmorphism-generalise-01.webp
+    alt: "Grille de six cartes semi-transparentes floutées sur fond sombre, devant deux taches de couleur floues."
+    annotations:
+      - "Taches de couleur floues placées derrière pour l'effet."
+      - "Cartes en verre dépoli (flou d'arrière-plan, bordure blanche translucide)."
+      - "Lueur colorée autour d'une carte, sans raison fonctionnelle."
     contenu: >-
       Fond sombre avec deux taches floues violette et bleue, cartes
       backdrop-filter: blur(20px) avec bordure blanche à 10 % d'opacité.
+    version_humaine: "Fond uni, cartes ou blocs séparés par l'espace et la typographie. Un seul élément mis en relief, celui qui demande une action."
 sources:
   - titre: "Impeccable, anti-patterns (détails visuels)"
     url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns

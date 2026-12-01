@@ -19,9 +19,16 @@ antidote: >-
   vraie liste.
 exemples:
   - nature: reconstitue
+    image: medias/texte-markdown-residuel-01.webp
+    alt: "Mail de compte rendu où les symboles de mise en forme Markdown apparaissent bruts."
+    annotations:
+      - "Doubles astérisques autour des intitulés : le gras n'a pas été interprété."
+      - "« ## » devant un titre : syntaxe de titre Markdown laissée telle quelle."
+      - "Puces « - » et astérisques collées dans le corps du mail."
     contenu: >-
       Bonjour, voici les points clés : **Budget :** validé. **Planning :** à
       confirmer. ## Prochaines étapes
+    version_humaine: "Bonjour à toutes et à tous, le budget est validé par le bureau, le planning sera confirmé d'ici vendredi. Prochaines étapes : relancer les partenaires et préparer le dossier."
 sources:
   - titre: "Wikipedia: Signs of AI writing (WikiProject AI Cleanup)"
     url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing

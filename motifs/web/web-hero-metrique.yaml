@@ -14,9 +14,15 @@ antidote: >-
   N'afficher que des chiffres réels et sourcés, ou supprimer la section.
 exemples:
   - nature: reconstitue
+    image: medias/web-hero-metrique-01.webp
+    alt: "Page d'accueil d'une entreprise fondée en 2025 qui affiche quatre gros chiffres en dégradé."
+    annotations:
+      - "Bandeau de quatre chiffres clés en grand, petit libellé dessous."
+      - "« 500+ clients satisfaits » pour une structure qui vient de se créer : chiffre invraisemblable."
     contenu: >-
       « 500+ clients satisfaits | 98 % de recommandation | 24/7 support » sur le
       site d'une entreprise créée le mois précédent.
+    version_humaine: "Pour une entreprise qui démarre : une phrase claire sur ce qu'elle fait, une photo de l'équipe ou du produit, et le premier client cité avec son accord."
 sources:
   - titre: "Impeccable, anti-patterns (mise en page)"
     url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns

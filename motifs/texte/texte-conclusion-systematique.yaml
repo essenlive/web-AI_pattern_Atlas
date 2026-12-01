@@ -18,9 +18,15 @@ antidote: >-
   dise quelque chose de nouveau (une décision, une prochaine étape).
 exemples:
   - nature: reconstitue
+    image: medias/texte-conclusion-systematique-01.webp
+    alt: "Bilan d'un projet associatif où chaque section se referme sur une formule de conclusion."
+    annotations:
+      - "« En somme » referme une section de deux phrases."
+      - "Conclusion d'équilibre type « malgré certains défis... inspirer les générations futures »."
     contenu: >-
       En somme, malgré certains défis, le projet demeure une initiative
       prometteuse qui continuera d'inspirer les générations futures.
+    version_humaine: "Un second lieu ouvrira en mars. Le nombre de places passera de 12 à 18 par séance. Inscriptions dès le 15 février."
 sources:
   - titre: "Wikipedia: Signs of AI writing (WikiProject AI Cleanup)"
     url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing

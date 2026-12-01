@@ -13,7 +13,7 @@ const votes = lignes.reduce((s, l) => s + l.pour + l.contre, 0);
   <p class="chapo">
     Les motifs classés selon les votes : est-ce un indice fiable d'IA générative, ou un motif trop répandu chez les humains pour conclure ?
   </p>
-  <p class="discret">
+  <p class="methode">
     Le score est la borne basse de l'intervalle de Wilson à 95 % : il faut beaucoup de votes concordants pour monter.
     Il est recalculé chaque semaine.
   </p>
@@ -23,17 +23,17 @@ const votes = lignes.reduce((s, l) => s + l.pour + l.contre, 0);
   ) : (
     <table>
       <thead>
-        <tr><th scope="col">Rang</th><th scope="col">Motif</th><th scope="col">Signal éditorial</th><th scope="col" class="n">Pour</th><th scope="col" class="n">Contre</th><th scope="col" class="n">Score</th></tr>
+        <tr><th scope="col">Rang</th><th scope="col">Motif</th><th scope="col" class="cache-mobile">Signal éditorial</th><th scope="col" class="n">Pour</th><th scope="col" class="n">Contre</th><th scope="col" class="n">Score</th></tr>
       </thead>
       <tbody>
         {lignes.filter((l) => l.pour + l.contre > 0).map((l) => (
           <tr>
-            <td class="mono">{String(l.rang).padStart(2, "0")}</td>
+            <td class="rang">{l.rang}</td>
             <td><a href={lien(`motifs/${l.id}`)}>{l.titre}</a></td>
-            <td><Signal niveau={l.signal_editorial} /></td>
-            <td class="n mono">{l.pour}</td>
-            <td class="n mono">{l.contre}</td>
-            <td class="n mono">{l.score.toFixed(2)}</td>
+            <td class="cache-mobile"><Signal niveau={l.signal_editorial} /></td>
+            <td class="n">{l.pour}</td>
+            <td class="n">{l.contre}</td>
+            <td class="n">{l.score.toFixed(2)}</td>
           </tr>
         ))}
       </tbody>
@@ -42,9 +42,13 @@ const votes = lignes.reduce((s, l) => s + l.pour + l.contre, 0);
 </Base>
 
 <style>
-  .vide { margin-top: 2rem; padding: 1rem; background: var(--papier-2); max-width: 40rem; }
-  table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: 0.95rem; }
-  th { text-align: left; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; color: var(--encre-douce); border-bottom: 1px solid var(--encre); padding: 0.4rem 0.5rem; }
-  td { border-bottom: 1px solid var(--filet); padding: 0.6rem 0.5rem; vertical-align: baseline; }
+  .chapo { margin-bottom: 1rem; }
+  .methode { max-width: 38rem; color: var(--texte-2); }
+  .vide { margin-top: 2rem; padding: 1.1rem 1.25rem; border: 4px solid var(--encre); max-width: 40rem; font-size: 1.05rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 2rem; border: 4px solid var(--encre); font-variant-numeric: tabular-nums; }
+  th { text-align: left; font: 700 1rem/1 var(--condense); text-transform: uppercase; letter-spacing: 0.05em; background: var(--encre); color: #fff; padding: 0.6rem 0.75rem; }
+  td { border-bottom: 2px solid var(--encre); padding: 0.7rem 0.75rem; vertical-align: middle; }
+  td.rang { font: 800 1.4rem/1 var(--condense); }
   .n { text-align: right; }
+  @media (max-width: 40rem) { .cache-mobile { display: none; } }
 </style>

@@ -18,6 +18,12 @@ antidote: >-
   un chiffre, un nom, une conséquence concrète.
 exemples:
   - nature: reconstitue
+    image: medias/texte-importance-surjouee-01.webp
+    alt: "Article d'un site municipal annonçant les cinq ans d'un café, avec trois formules d'importance surlignées."
+    annotations:
+      - "« véritable témoignage de la vitalité culturelle » : un éloge générique à la place d'un fait."
+      - "« un tournant décisif dans l'histoire locale » : une portée historique sans preuve."
+      - "« l'héritage durable d'une communauté » : le registre de l'héritage pour un café de cinq ans."
     contenu: >-
       Inauguré en 2019, le café s'impose comme un véritable témoignage de la
       vitalité culturelle du quartier, marquant un tournant dans l'histoire locale.

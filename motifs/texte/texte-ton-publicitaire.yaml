@@ -17,6 +17,12 @@ antidote: >-
   Décrire plutôt que qualifier : orientation, surface, matériaux, distance.
 exemples:
   - nature: reconstitue
+    image: medias/texte-ton-publicitaire-01.webp
+    alt: "Annonce de location d'un atelier, décrit avec des formules de brochure touristique."
+    annotations:
+      - "« Niché au cœur d'un quartier vibrant » : formule toute faite."
+      - "« cadre inspirant et chaleureux » : qualificatifs sans information."
+      - "« à couper le souffle », « imprenable », « havre » : surenchère au lieu de mesures."
     contenu: >-
       Niché au cœur d'un quartier vibrant, cet atelier lumineux offre un cadre
       inspirant et chaleureux.

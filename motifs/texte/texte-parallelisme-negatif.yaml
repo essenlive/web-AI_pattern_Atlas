@@ -18,6 +18,12 @@ antidote: >-
   Une fois par texte au maximum.
 exemples:
   - nature: reconstitue
+    image: medias/texte-parallelisme-negatif-01.webp
+    alt: "Publication de réseau social annonçant un atelier, faite de trois phrases « ce n'est pas X, c'est Y »."
+    annotations:
+      - "Premier parallélisme négatif."
+      - "Le même schéma, deux lignes plus bas."
+      - "Variante « il ne s'agit pas de X, mais de Y » : trois en cinq phrases."
     contenu: >-
       Ce n'est pas un simple atelier, c'est une expérience. Ce n'est pas qu'une
       formation, c'est un changement de regard.

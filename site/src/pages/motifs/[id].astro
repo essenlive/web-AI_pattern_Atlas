@@ -2,111 +2,196 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Signal from "../../components/Signal.astro";
-import { lien, DEPOT, LIBELLE_STATUT, LIBELLE_NATURE } from "../../lib";
+import { lien, fichier, DEPOT, T } from "../../lib";
 
 export async function getStaticPaths() {
   const motifs = await getCollection("motifs");
   return motifs.map((m) => ({ params: { id: m.data.id }, props: { m: m.data, tous: motifs.map((x) => x.data) } }));
 }
 const { m, tous } = Astro.props;
-const lies = (m.voir_aussi ?? []).map((id) => tous.find((x) => x.id === id)).filter(Boolean);
+const lies = (m.voir_aussi ?? []).map((id) => tous.find((x) => x.id === id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
 const dossier = m.id.split("-")[0];
 const fiche = `${DEPOT}/blob/main/motifs/${dossier}/${m.id}.yaml`;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const humaines = m.exemples.filter((e) => e.version_humaine);
 ---
 <Base titre={m.titre} description={m.description}>
-  <p class="fil discret"><a href={lien()}>Atlas</a> / <span class="mono">{m.id}</span></p>
-  <h1>{m.titre}</h1>
-  <dl class="entete-fiche">
-    <div><dt>Signal</dt><dd><Signal niveau={m.signal} /></dd></div>
-    <div><dt>Supports</dt><dd>{m.supports.map((s) => <span class="etiquette">{s}</span>)}</dd></div>
-    {m.categorie && <div><dt>Catégorie</dt><dd>{m.categorie}</dd></div>}
-    <div><dt>Statut</dt><dd>{LIBELLE_STATUT[m.statut]}</dd></div>
-    {m.observe_depuis && <div><dt>Observé depuis</dt><dd>{m.observe_depuis}</dd></div>}
-  </dl>
+  <nav class="fil" aria-label="Fil d'Ariane"><a href={lien()}>Les motifs</a> <span aria-hidden="true">/</span> <span class="mono">{m.id}</span></nav>
 
-  <div class="corps">
-    <div class="principal">
-      <p class="chapo">{m.description}</p>
+  <article class="etiquette">
+    <header class="tete">
+      <div class="tete-texte">
+        <h1>{m.titre}</h1>
+        <p class="chapo">{m.description}</p>
+      </div>
+      <div class="cartouche">
+        <p class="cartouche-titre">{T.signal}</p>
+        <Signal taille="grande" niveau={m.signal} />
+        <p class="cartouche-aide">{T.niveaux[m.signal]}</p>
+      </div>
+    </header>
 
-      <h2>Exemples</h2>
+    <dl class="donnees">
+      <div><dt>Supports</dt><dd class="paves">{m.supports.map((s) => <span class="pave">{s}</span>)}</dd></div>
+      {m.categorie && <div><dt>Catégorie</dt><dd>{m.categorie}</dd></div>}
+      <div><dt>Statut</dt><dd>{T.statut[m.statut]}</dd></div>
+      {m.observe_depuis && <div><dt>Observé depuis</dt><dd>{m.observe_depuis}</dd></div>}
+      <div><dt>Vote</dt><dd>{m.vote ? <a href={`${DEPOT}/issues/${m.vote.issue}`}>Ouvert (issue #{m.vote.issue})</a> : "À l'ouverture, une fois la fiche validée"}</dd></div>
+    </dl>
+
+    <section class="rubrique exemples" aria-labelledby="t-ex">
+      <h2 id="t-ex">L'exemple</h2>
       {m.exemples.map((ex) => (
         <figure class="exemple">
-          <figcaption>{LIBELLE_NATURE[ex.nature]}</figcaption>
-          {ex.contenu && <blockquote>{ex.contenu}</blockquote>}
-          {ex.image && <img src={`${base}/${ex.image}`} alt="" loading="lazy" />}
-          {ex.version_humaine && (
-            <div class="humaine">
-              <p class="etiq">Sans le motif</p>
-              <blockquote>{ex.version_humaine}</blockquote>
+          {ex.image && (
+            <div class="planche">
+              <img src={fichier(ex.image)} alt={ex.alt ?? ""} width="1200" loading="eager" decoding="async" />
             </div>
+            <p class="defiler">Faites glisser l'image pour la parcourir.</p>
+            <a class="agrandir" href={fichier(ex.image)}>Voir l'image en grand</a>
           )}
+          <figcaption>
+            <p class="nature">{T.nature[ex.nature]}</p>
+            {ex.annotations && ex.annotations.length > 0 && (
+              <ol class="reperes">{ex.annotations.map((a) => <li>{a}</li>)}</ol>
+            )}
+            {!ex.image && ex.contenu && <blockquote>{ex.contenu}</blockquote>}
+          </figcaption>
         </figure>
       ))}
+    </section>
 
-      {m.pourquoi && (<><h2>Pourquoi les modèles le produisent</h2><p>{m.pourquoi}</p></>)}
+    {humaines.length > 0 && (
+      <section class="rubrique comparaison" aria-labelledby="t-cmp">
+        <h2 id="t-cmp">Avec et sans le motif</h2>
+        {humaines.map((ex) => (
+          <div class="duo">
+            <div class="avec"><p class="lib">Avec le motif</p><blockquote>{ex.contenu}</blockquote></div>
+            <div class="sans"><p class="lib">Sans le motif</p><blockquote>{ex.version_humaine}</blockquote></div>
+          </div>
+        ))}
+      </section>
+    )}
 
-      <h2>Chez les humains</h2>
-      <p>{m.prevalence_humaine}</p>
-
-      <h2>Antidote</h2>
-      <p>{m.antidote}</p>
+    <div class="rubriques">
+      <section class="rubrique" aria-labelledby="t-hum">
+        <h2 id="t-hum">Chez les humains</h2>
+        <p>{m.prevalence_humaine}</p>
+      </section>
+      {m.pourquoi && (
+        <section class="rubrique" aria-labelledby="t-pq">
+          <h2 id="t-pq">Pourquoi les modèles le produisent</h2>
+          <p>{m.pourquoi}</p>
+        </section>
+      )}
+      <section class="rubrique antidote" aria-labelledby="t-anti">
+        <h2 id="t-anti">Antidote</h2>
+        <p>{m.antidote}</p>
+      </section>
     </div>
 
-    <aside class="lateral">
-      <section>
-        <h2>Voter</h2>
-        {m.vote ? (
-          <p>
-            Ce motif est-il un indice fiable ? <a href={`${DEPOT}/issues/${m.vote.issue}`}>Vote sur l'issue #{m.vote.issue}</a>
-            avec 👍 ou 👎.
-          </p>
-        ) : (
-          <p class="discret">Le vote s'ouvrira quand le motif sera validé.</p>
-        )}
-      </section>
-      <section>
-        <h2>Sources</h2>
+    <footer class="annexe">
+      <section aria-labelledby="t-src">
+        <h2 id="t-src">Sources</h2>
         {m.sources.length ? (
-          <ul>{m.sources.map((s) => <li><a href={s.url}>{s.titre}</a>{s.licence && <span class="discret"> ({s.licence})</span>}</li>)}</ul>
+          <ul>{m.sources.map((s) => <li><a href={s.url}>{s.titre}</a>{s.licence && <span class="lic"> ({s.licence})</span>}</li>)}</ul>
         ) : (
-          <p class="discret">Aucune source publique pour l'instant : observation de contributeurs, à documenter.</p>
+          <p>Pas encore de source publique : observation de contributeurs, à documenter.</p>
         )}
       </section>
       {lies.length > 0 && (
-        <section>
-          <h2>Voir aussi</h2>
-          <ul>{lies.map((l) => <li><a href={lien(`motifs/${l!.id}`)}>{l!.titre}</a></li>)}</ul>
+        <section aria-labelledby="t-va">
+          <h2 id="t-va">Voir aussi</h2>
+          <ul class="lies">{lies.map((l) => <li><a href={lien(`motifs/${l.id}`)}>{l.titre}</a><Signal niveau={l.signal} /></li>)}</ul>
         </section>
       )}
-      <section class="discret petit">
-        <p><a href={fiche}>Modifier cette fiche</a> sur GitHub.</p>
-        <p>Contributeurs : {m.auteurs.join(", ")}.</p>
+      <section aria-labelledby="t-contrib">
+        <h2 id="t-contrib">Améliorer la fiche</h2>
+        <p><a href={fiche}>Modifier sur GitHub</a>. Contributeurs : {m.auteurs.join(", ")}.</p>
       </section>
-    </aside>
-  </div>
+    </footer>
+  </article>
 </Base>
 
+<script>
+  // Sur mobile, l'image d'exemple déborde : on ouvre la vue sur son centre, où se trouvent les repères.
+  for (const p of document.querySelectorAll<HTMLElement>(".planche")) {
+    if (p.scrollWidth > p.clientWidth) p.scrollLeft = (p.scrollWidth - p.clientWidth) / 2;
+  }
+</script>
+
 <style>
-  .fil { margin: 1.5rem 0 0; font-size: 0.9rem; }
-  h1 { margin-top: 0.6rem; }
-  .entete-fiche { display: flex; flex-wrap: wrap; gap: 0.75rem 2.25rem; margin: 0 0 1.5rem; padding: 0.75rem 0; border-top: 1px solid var(--encre); border-bottom: 1px solid var(--filet); }
-  .entete-fiche dt { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--encre-douce); }
-  .entete-fiche dd { margin: 0.15rem 0 0; display: flex; gap: 0.25rem; flex-wrap: wrap; }
-  .corps { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem; }
-  .principal { max-width: 42rem; }
-  .principal h2:first-of-type { margin-top: 2rem; }
-  .exemple { margin: 0 0 1.5rem; padding: 1rem 1.1rem; background: var(--papier-2); }
-  figcaption, .etiq { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--encre-douce); margin: 0 0 0.4rem; }
-  blockquote { margin: 0; font-style: italic; }
-  .humaine { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px dashed var(--filet); }
-  .humaine blockquote { font-style: normal; }
-  .exemple img { max-width: 100%; height: auto; display: block; }
-  .lateral h2 { font-size: 1rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; margin: 2rem 0 0.5rem; }
-  .lateral section:first-child h2 { margin-top: 0; }
-  .lateral ul { padding-left: 1.1rem; margin: 0; }
-  .lateral li { margin-bottom: 0.4rem; font-size: 0.95rem; }
-  .petit { font-size: 0.85rem; margin-top: 2rem; }
-  .petit p { margin: 0.25rem 0; }
-  @media (max-width: 52rem) { .corps { grid-template-columns: 1fr; gap: 1rem; } }
+  .fil { margin: 1.5rem 0 0; font-size: 0.95rem; }
+  .etiquette { margin-top: 1rem; border: 5px solid var(--encre); }
+  .tete { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; }
+  .tete-texte { padding: 1.5rem 1.75rem 1.75rem; }
+  .tete h1 { margin: 0 0 1rem; font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
+  .tete .chapo { font-size: 1.2rem; }
+  .cartouche { border-left: 5px solid var(--encre); padding: 0 1.25rem 1.25rem; }
+  .cartouche-titre { margin: 0 -1.25rem 1rem; padding: 0.55rem 1.25rem 0.45rem; background: var(--encre); color: #fff; font: 800 1.3rem/1 var(--condense); text-transform: uppercase; letter-spacing: 0.04em; }
+  .cartouche-aide { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--texte-2); }
+
+  .donnees { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); border-top: 5px solid var(--encre); border-bottom: 5px solid var(--encre); }
+  .donnees div { padding: 0.75rem 1.1rem; border-right: 2px solid var(--encre); }
+  .donnees div:last-child { border-right: 0; }
+  .donnees dt { font: 700 0.95rem/1 var(--condense); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
+  .donnees dd { margin: 0; font-size: 1rem; }
+  .paves { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+  .rubrique { padding: 0 1.75rem 1.5rem; }
+  .rubrique h2 { margin: 1.5rem 0 0.75rem; font-size: 1.65rem; }
+  .rubrique p { max-width: 68ch; margin: 0; font-size: 1.08rem; }
+
+  .exemple { margin: 0; }
+  .planche { border: 3px solid var(--encre); background: var(--gris-fond); overflow-x: auto; }
+  .agrandir { display: inline-block; margin-top: 0.6rem; background: var(--encre); color: #fff; text-decoration: none; font: 700 1rem/1 var(--condense); text-transform: uppercase; letter-spacing: 0.04em; padding: 0.5rem 0.7rem 0.45rem; }
+  .agrandir:hover { background: var(--s3); color: var(--encre); }
+  .defiler { display: none; }
+  .planche img { display: block; width: 100%; height: auto; }
+  figcaption { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1rem 2rem; margin-top: 1rem; }
+  .nature { font: 700 1rem/1.2 var(--condense) !important; text-transform: uppercase; letter-spacing: 0.04em; }
+  .reperes { list-style: none; counter-reset: r; margin: 0; padding: 0; display: grid; gap: 0.6rem; max-width: 68ch; }
+  .reperes li { counter-increment: r; display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.6rem; align-items: start; font-size: 1.02rem; }
+  .reperes li::before {
+    content: counter(r); width: 2rem; height: 2rem; border-radius: 50%; background: var(--s3); border: 2.5px solid var(--encre);
+    display: grid; place-items: center; font: 700 1.05rem/1 var(--condense); color: #fff;
+  }
+  blockquote { margin: 0; font-size: 1.08rem; }
+
+  .comparaison { border-top: 2px solid var(--encre); }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; border: 3px solid var(--encre); }
+  .duo > div { padding: 1rem 1.2rem 1.2rem; }
+  .avec { background: #fff1e4; border-right: 3px solid var(--encre); }
+  .sans { background: var(--blanc); }
+  .lib { font: 800 1.1rem/1 var(--condense) !important; text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 0.6rem !important; }
+  .avec .lib::before { content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; background: var(--s3); outline: 1.5px solid var(--encre); margin-right: 0.45rem; }
+  .sans .lib::before { content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; background: var(--blanc); outline: 1.5px solid var(--encre); margin-right: 0.45rem; }
+
+  .rubriques { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); border-top: 2px solid var(--encre); }
+  .rubriques .rubrique + .rubrique { border-left: 2px solid var(--encre); }
+  .antidote { background: var(--gris-fond); }
+
+  .annexe { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 2rem; border-top: 5px solid var(--encre); padding: 0 1.75rem 1.5rem; }
+  .annexe h2 { font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+  .annexe ul { margin: 0; padding-left: 1.1rem; }
+  .annexe li { margin-bottom: 0.45rem; }
+  .annexe p { margin: 0; }
+  .lic { color: var(--texte-2); }
+  .lies { list-style: none; padding: 0 !important; }
+  .lies li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; border-bottom: 1px solid var(--gris-clair); padding-bottom: 0.4rem; }
+  .lies li > :global(.mini) { flex: none; }
+
+  @media (max-width: 56rem) {
+    .tete { grid-template-columns: 1fr; }
+    .cartouche { border-left: 0; border-top: 5px solid var(--encre); }
+    figcaption { grid-template-columns: 1fr; }
+    .rubriques .rubrique + .rubrique { border-left: 0; border-top: 2px solid var(--encre); }
+  }
+  @media (max-width: 40rem) {
+    .planche img { width: 46rem; max-width: none; }
+    .defiler { display: block; margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--texte-2); }
+    .tete-texte, .rubrique, .annexe { padding-left: 1rem; padding-right: 1rem; }
+    .duo { grid-template-columns: 1fr; }
+    .avec { border-right: 0; border-bottom: 3px solid var(--encre); }
+    .donnees div { border-right: 0; border-bottom: 2px solid var(--encre); }
+  }
 </style>

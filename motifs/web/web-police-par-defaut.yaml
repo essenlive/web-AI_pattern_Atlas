@@ -15,9 +15,15 @@ antidote: >-
   neutralité avec un vrai travail de hiérarchie.
 exemples:
   - nature: reconstitue
+    image: medias/web-police-par-defaut-01.webp
+    alt: "Page d'accueil entièrement composée dans une seule police par défaut, en deux graisses."
+    annotations:
+      - "Titre, texte et bouton dans la même police générique."
+      - "Relevé des styles : une police, deux graisses, aucun choix typographique."
     contenu: >-
       font-family: Inter, sans-serif sur tous les niveaux de titre et de texte,
       graisses 400 et 700 uniquement.
+    version_humaine: "Une typographie choisie pour le projet (par exemple une linéale étroite pour un atelier de mécanique), un vrai contraste entre titres et texte, deux ou trois graisses utilisées avec intention."
 sources:
   - titre: "Impeccable, anti-patterns (typographie)"
     url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns
