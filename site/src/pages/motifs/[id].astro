@@ -1,0 +1,112 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Signal from "../../components/Signal.astro";
+import { lien, DEPOT, LIBELLE_STATUT, LIBELLE_NATURE } from "../../lib";
+
+export async function getStaticPaths() {
+  const motifs = await getCollection("motifs");
+  return motifs.map((m) => ({ params: { id: m.data.id }, props: { m: m.data, tous: motifs.map((x) => x.data) } }));
+}
+const { m, tous } = Astro.props;
+const lies = (m.voir_aussi ?? []).map((id) => tous.find((x) => x.id === id)).filter(Boolean);
+const dossier = m.id.split("-")[0];
+const fiche = `${DEPOT}/blob/main/motifs/${dossier}/${m.id}.yaml`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Base titre={m.titre} description={m.description}>
+  <p class="fil discret"><a href={lien()}>Atlas</a> / <span class="mono">{m.id}</span></p>
+  <h1>{m.titre}</h1>
+  <dl class="entete-fiche">
+    <div><dt>Signal</dt><dd><Signal niveau={m.signal} /></dd></div>
+    <div><dt>Supports</dt><dd>{m.supports.map((s) => <span class="etiquette">{s}</span>)}</dd></div>
+    {m.categorie && <div><dt>Catégorie</dt><dd>{m.categorie}</dd></div>}
+    <div><dt>Statut</dt><dd>{LIBELLE_STATUT[m.statut]}</dd></div>
+    {m.observe_depuis && <div><dt>Observé depuis</dt><dd>{m.observe_depuis}</dd></div>}
+  </dl>
+
+  <div class="corps">
+    <div class="principal">
+      <p class="chapo">{m.description}</p>
+
+      <h2>Exemples</h2>
+      {m.exemples.map((ex) => (
+        <figure class="exemple">
+          <figcaption>{LIBELLE_NATURE[ex.nature]}</figcaption>
+          {ex.contenu && <blockquote>{ex.contenu}</blockquote>}
+          {ex.image && <img src={`${base}/${ex.image}`} alt="" loading="lazy" />}
+          {ex.version_humaine && (
+            <div class="humaine">
+              <p class="etiq">Sans le motif</p>
+              <blockquote>{ex.version_humaine}</blockquote>
+            </div>
+          )}
+        </figure>
+      ))}
+
+      {m.pourquoi && (<><h2>Pourquoi les modèles le produisent</h2><p>{m.pourquoi}</p></>)}
+
+      <h2>Chez les humains</h2>
+      <p>{m.prevalence_humaine}</p>
+
+      <h2>Antidote</h2>
+      <p>{m.antidote}</p>
+    </div>
+
+    <aside class="lateral">
+      <section>
+        <h2>Voter</h2>
+        {m.vote ? (
+          <p>
+            Ce motif est-il un indice fiable ? <a href={`${DEPOT}/issues/${m.vote.issue}`}>Vote sur l'issue #{m.vote.issue}</a>
+            avec 👍 ou 👎.
+          </p>
+        ) : (
+          <p class="discret">Le vote s'ouvrira quand le motif sera validé.</p>
+        )}
+      </section>
+      <section>
+        <h2>Sources</h2>
+        {m.sources.length ? (
+          <ul>{m.sources.map((s) => <li><a href={s.url}>{s.titre}</a>{s.licence && <span class="discret"> ({s.licence})</span>}</li>)}</ul>
+        ) : (
+          <p class="discret">Aucune source publique pour l'instant : observation de contributeurs, à documenter.</p>
+        )}
+      </section>
+      {lies.length > 0 && (
+        <section>
+          <h2>Voir aussi</h2>
+          <ul>{lies.map((l) => <li><a href={lien(`motifs/${l!.id}`)}>{l!.titre}</a></li>)}</ul>
+        </section>
+      )}
+      <section class="discret petit">
+        <p><a href={fiche}>Modifier cette fiche</a> sur GitHub.</p>
+        <p>Contributeurs : {m.auteurs.join(", ")}.</p>
+      </section>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .fil { margin: 1.5rem 0 0; font-size: 0.9rem; }
+  h1 { margin-top: 0.6rem; }
+  .entete-fiche { display: flex; flex-wrap: wrap; gap: 0.75rem 2.25rem; margin: 0 0 1.5rem; padding: 0.75rem 0; border-top: 1px solid var(--encre); border-bottom: 1px solid var(--filet); }
+  .entete-fiche dt { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--encre-douce); }
+  .entete-fiche dd { margin: 0.15rem 0 0; display: flex; gap: 0.25rem; flex-wrap: wrap; }
+  .corps { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem; }
+  .principal { max-width: 42rem; }
+  .principal h2:first-of-type { margin-top: 2rem; }
+  .exemple { margin: 0 0 1.5rem; padding: 1rem 1.1rem; background: var(--papier-2); }
+  figcaption, .etiq { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--encre-douce); margin: 0 0 0.4rem; }
+  blockquote { margin: 0; font-style: italic; }
+  .humaine { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px dashed var(--filet); }
+  .humaine blockquote { font-style: normal; }
+  .exemple img { max-width: 100%; height: auto; display: block; }
+  .lateral h2 { font-size: 1rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; margin: 2rem 0 0.5rem; }
+  .lateral section:first-child h2 { margin-top: 0; }
+  .lateral ul { padding-left: 1.1rem; margin: 0; }
+  .lateral li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+  .petit { font-size: 0.85rem; margin-top: 2rem; }
+  .petit p { margin: 0.25rem 0; }
+  @media (max-width: 52rem) { .corps { grid-template-columns: 1fr; gap: 1rem; } }
+</style>

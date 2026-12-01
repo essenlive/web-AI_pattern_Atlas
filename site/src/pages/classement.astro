@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import Signal from "../components/Signal.astro";
+import { lien } from "../lib";
+import classement from "../../../data/classement.json";
+
+type Ligne = { rang: number; id: string; titre: string; signal_editorial: "faible" | "moyen" | "fort"; pour: number; contre: number; score: number; issue: number | null };
+const lignes = classement as Ligne[];
+const votes = lignes.reduce((s, l) => s + l.pour + l.contre, 0);
+---
+<Base titre="Classement" description="Classement communautaire des motifs selon leur fiabilité comme indice d'IA générative.">
+  <h1>Classement</h1>
+  <p class="chapo">
+    Les motifs classés selon les votes : est-ce un indice fiable d'IA générative, ou un motif trop répandu chez les humains pour conclure ?
+  </p>
+  <p class="discret">
+    Le score est la borne basse de l'intervalle de Wilson à 95 % : il faut beaucoup de votes concordants pour monter.
+    Il est recalculé chaque semaine.
+  </p>
+
+  {votes === 0 ? (
+    <p class="vide">Aucun vote pour l'instant. Le vote s'ouvre motif par motif, une fois la fiche validée.</p>
+  ) : (
+    <table>
+      <thead>
+        <tr><th scope="col">Rang</th><th scope="col">Motif</th><th scope="col">Signal éditorial</th><th scope="col" class="n">Pour</th><th scope="col" class="n">Contre</th><th scope="col" class="n">Score</th></tr>
+      </thead>
+      <tbody>
+        {lignes.filter((l) => l.pour + l.contre > 0).map((l) => (
+          <tr>
+            <td class="mono">{String(l.rang).padStart(2, "0")}</td>
+            <td><a href={lien(`motifs/${l.id}`)}>{l.titre}</a></td>
+            <td><Signal niveau={l.signal_editorial} /></td>
+            <td class="n mono">{l.pour}</td>
+            <td class="n mono">{l.contre}</td>
+            <td class="n mono">{l.score.toFixed(2)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+</Base>
+
+<style>
+  .vide { margin-top: 2rem; padding: 1rem; background: var(--papier-2); max-width: 40rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: 0.95rem; }
+  th { text-align: left; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; color: var(--encre-douce); border-bottom: 1px solid var(--encre); padding: 0.4rem 0.5rem; }
+  td { border-bottom: 1px solid var(--filet); padding: 0.6rem 0.5rem; vertical-align: baseline; }
+  .n { text-align: right; }
+</style>

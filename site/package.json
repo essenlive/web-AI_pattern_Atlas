@@ -1,0 +1,14 @@
+{
+  "name": "atlas-motifs-ia-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "prebuild": "node -e \"require('fs').cpSync('../medias','public/medias',{recursive:true})\""
+  },
+  "dependencies": {
+    "astro": "^5.18.2"
+  }
+}

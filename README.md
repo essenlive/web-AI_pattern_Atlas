@@ -44,6 +44,16 @@ Le classement utilise la borne basse de l'intervalle de Wilson : un motif doit r
 
 Deux niveaux coexistent volontairement : le `signal` éditorial, fixé à la relecture et appuyé sur les sources, et le score communautaire issu des votes. Un écart entre les deux est une bonne raison d'ouvrir une discussion.
 
+## Le site
+
+Site statique [Astro](https://astro.build) dans `site/`, qui lit directement `motifs/` et `data/classement.json`.
+Publié sur GitHub Pages à chaque push sur `main` et après chaque mise à jour du classement :
+https://essenlive.github.io/web-AI_pattern_Atlas/
+
+```bash
+cd site && npm install && npm run dev
+```
+
 ## Utilisation locale
 
 ```bash

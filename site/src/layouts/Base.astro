@@ -1,0 +1,98 @@
+---
+import { lien, DEPOT } from "../lib";
+interface Props { titre?: string; description?: string }
+const { titre, description = "Référentiel contributif et éducatif des motifs récurrents des productions issues d'IA générative." } = Astro.props;
+const titreComplet = titre ? `${titre} | Atlas des motifs IA` : "Atlas des motifs IA";
+const ici = Astro.url.pathname;
+const nav = [
+  { href: lien(), label: "Atlas" },
+  { href: lien("classement"), label: "Classement" },
+  { href: lien("a-propos"), label: "À propos" },
+];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="entete">
+      <a class="marque" href={lien()}>Atlas des motifs&nbsp;IA</a>
+      <nav aria-label="Navigation principale">
+        {nav.map((n) => <a href={n.href} aria-current={ici === n.href ? "page" : undefined}>{n.label}</a>)}
+        <a href={`${DEPOT}/blob/main/CONTRIBUTING.md`}>Contribuer</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="pied">
+      <p>
+        Projet éducatif : apprendre à reconnaître la place de l'IA générative, sans pointer du doigt celles et ceux qui l'utilisent.
+        Ce site utilise lui-même des outils d'IA générative.
+      </p>
+      <p>
+        Contenu sous <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, code sous licence MIT.
+        <a href={DEPOT}>Dépôt GitHub</a>, <a href={`${DEPOT}/blob/main/CHARTE.md`}>charte</a>.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --papier: #f3efe6;
+    --papier-2: #e9e3d6;
+    --encre: #1f1c17;
+    --encre-douce: #5b5549;
+    --filet: #cfc6b4;
+    --rouille: #a4391b;
+    --olive: #5d6b2f;
+    --ocre: #9a6b12;
+    --titre: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --texte: "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--papier); color: var(--encre); }
+  body {
+    margin: 0 auto;
+    max-width: 68rem;
+    padding: 0 1.25rem 3rem;
+    font: 1.0625rem/1.6 var(--texte);
+  }
+  a { color: inherit; text-decoration-color: var(--rouille); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--rouille); }
+  :focus-visible { outline: 2px solid var(--rouille); outline-offset: 2px; }
+  h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.15; letter-spacing: -0.005em; }
+  h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 2.5rem 0 1rem; max-width: 22ch; }
+  h2 { font-size: 1.45rem; margin: 2.5rem 0 0.75rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+  code, .mono { font-family: var(--mono); font-size: 0.82em; }
+  .chapo { font-size: 1.2rem; max-width: 40rem; color: var(--encre); }
+  .discret { color: var(--encre-douce); }
+
+  .entete {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; align-items: baseline; justify-content: space-between;
+    padding: 1.25rem 0 0.9rem; border-bottom: 2px solid var(--encre);
+  }
+  .marque { font-family: var(--titre); font-size: 1.3rem; font-weight: 700; text-decoration: none; }
+  .entete nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.95rem; }
+  .entete nav a { text-decoration: none; }
+  .entete nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--rouille); }
+
+  .pied { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--filet); font-size: 0.88rem; color: var(--encre-douce); }
+  .pied p { max-width: 46rem; margin: 0.4rem 0; }
+
+  .signal { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-family: var(--mono); }
+  .jauge { display: inline-flex; gap: 2px; }
+  .jauge span { width: 0.45rem; height: 0.75rem; border: 1px solid currentColor; }
+  .signal-fort { color: var(--rouille); }
+  .signal-moyen { color: var(--ocre); }
+  .signal-faible { color: var(--olive); }
+  .jauge span.plein { background: currentColor; }
+
+  .etiquette { font-family: var(--mono); font-size: 0.78rem; padding: 0.05rem 0.35rem; border: 1px solid var(--filet); white-space: nowrap; }
+</style>

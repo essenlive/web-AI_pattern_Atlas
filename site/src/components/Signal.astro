@@ -1,0 +1,12 @@
+---
+import { ORDRE_SIGNAL } from "../lib";
+interface Props { niveau: "faible" | "moyen" | "fort" }
+const { niveau } = Astro.props;
+const n = ORDRE_SIGNAL[niveau];
+---
+<span class={`signal signal-${niveau}`} title={`Signal ${niveau}`}>
+  <span class="jauge" aria-hidden="true">
+    {[1, 2, 3].map((i) => <span class={i <= n ? "plein" : ""}></span>)}
+  </span>
+  {niveau}
+</span>

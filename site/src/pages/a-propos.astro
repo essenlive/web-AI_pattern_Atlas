@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import { DEPOT } from "../lib";
+---
+<Base titre="À propos" description="Le but éducatif de l'Atlas des motifs IA, sa charte et sa méthode.">
+  <article class="texte">
+    <h1>À propos</h1>
+
+    <h2>Un projet éducatif</h2>
+    <p>
+      L'Atlas des motifs IA sert à apprendre à reconnaître la place prise par l'IA générative dans ce que nous lisons
+      et voyons chaque jour : textes, mails, sites web, affiches. Il sert aussi à celles et ceux qui utilisent ces outils
+      et veulent un résultat moins générique : chaque motif est accompagné d'un antidote.
+    </p>
+
+    <h2>Pas de « name and shame »</h2>
+    <p>
+      Utiliser l'IA générative n'est ni une faute ni une honte. Ce site ne publie aucun exemple réel identifiable :
+      pas de nom de personne ou d'organisation, pas de lien vers la production observée, pas de capture non anonymisée.
+      Les exemples sont reconstitués ou anonymisés. Les contributions qui ne respectent pas cette règle sont refusées.
+    </p>
+
+    <h2>Un motif n'est pas une preuve</h2>
+    <p>
+      Les modèles ont appris à partir de productions humaines : la plupart des motifs existaient avant eux.
+      Chaque fiche indique donc où le motif se rencontrait déjà chez les humains, et un niveau de signal
+      (faible, moyen, fort). Un motif isolé ne permet pas de conclure. Ce site n'est pas un détecteur.
+    </p>
+
+    <h2>Ce site utilise l'IA générative</h2>
+    <p>
+      Le dépôt, le schéma des fiches, ce site et les premiers motifs ont été préparés avec l'aide d'un assistant IA
+      (Claude, d'Anthropic), puis relus par un humain. Les contributions assistées par IA sont acceptées si elles sont
+      relues et signalées.
+    </p>
+
+    <h2>Contribuer et voter</h2>
+    <p>
+      Tout se passe sur <a href={DEPOT}>GitHub</a> : proposer un motif, signaler une observation anonyme, ou voter sur
+      la fiabilité d'un motif avec 👍 ou 👎 sur son issue. On vote sur l'indice, pas sur le goût.
+      Lire le <a href={`${DEPOT}/blob/main/CONTRIBUTING.md`}>guide de contribution</a> et la
+      <a href={`${DEPOT}/blob/main/CHARTE.md`}>charte</a>.
+    </p>
+
+    <h2>Sources de départ</h2>
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">Wikipedia: Signs of AI writing</a>, WikiProject AI Cleanup (CC BY-SA 4.0)</li>
+      <li><a href="https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns">Impeccable, anti-patterns</a> et sa <a href="https://impeccable.style/gallery">galerie</a></li>
+    </ul>
+  </article>
+</Base>
+
+<style>
+  .texte { max-width: 42rem; }
+</style>

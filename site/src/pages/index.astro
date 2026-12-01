@@ -1,0 +1,116 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Signal from "../components/Signal.astro";
+import { lien, ORDRE_SIGNAL, DEPOT } from "../lib";
+
+const motifs = (await getCollection("motifs"))
+  .map((m) => m.data)
+  .sort((a, b) => ORDRE_SIGNAL[b.signal] - ORDRE_SIGNAL[a.signal] || a.titre.localeCompare(b.titre, "fr"));
+
+const supports = ["texte", "mail", "web", "visuel", "video", "audio"].filter((s) =>
+  motifs.some((m) => m.supports.includes(s as never)),
+);
+---
+<Base>
+  <h1>Les motifs récurrents des productions issues d'IA générative</h1>
+  <p class="chapo">
+    Textes, mails, sites, affiches : un référentiel ouvert pour apprendre à reconnaître ce que les outils
+    d'IA générative laissent derrière eux, et pour produire moins générique.
+  </p>
+  <aside class="avertissement">
+    <p>
+      <strong>Un motif n'est pas une preuve.</strong> La plupart existaient avant l'IA, chez des humains : chaque fiche le dit.
+      Ce site est éducatif. Il ne publie aucun exemple réel identifiable et ne sert pas à désigner qui utilise l'IA.
+      <a href={lien("a-propos")}>En savoir plus</a>.
+    </p>
+  </aside>
+
+  <section aria-labelledby="titre-liste">
+    <div class="barre">
+      <h2 id="titre-liste">{motifs.length} motifs</h2>
+      <form class="filtres" aria-label="Filtrer les motifs">
+        <fieldset>
+          <legend>Support</legend>
+          <label><input type="radio" name="support" value="" checked /> tous</label>
+          {supports.map((s) => <label><input type="radio" name="support" value={s} /> {s}</label>)}
+        </fieldset>
+        <fieldset>
+          <legend>Signal</legend>
+          <label><input type="radio" name="signal" value="" checked /> tous</label>
+          <label><input type="radio" name="signal" value="fort" /> fort</label>
+          <label><input type="radio" name="signal" value="moyen" /> moyen</label>
+          <label><input type="radio" name="signal" value="faible" /> faible</label>
+        </fieldset>
+      </form>
+    </div>
+    <p class="compteur discret" aria-live="polite"></p>
+
+    <ol class="liste">
+      {motifs.map((m) => (
+        <li data-supports={m.supports.join(" ")} data-signal={m.signal}>
+          <a class="ligne" href={lien(`motifs/${m.id}`)}>
+            <span class="t">{m.titre}</span>
+            <span class="d discret">{m.description.length > 150 ? m.description.slice(0, 147).trimEnd() + "..." : m.description}</span>
+            <span class="meta">
+              <Signal niveau={m.signal} />
+              <span class="supports">{m.supports.map((s) => <span class="etiquette">{s}</span>)}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="discret">
+      Il manque un motif ? <a href={`${DEPOT}/issues/new?template=proposer-motif.yml`}>Le proposer</a>.
+    </p>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>(".filtres")!;
+  const items = [...document.querySelectorAll<HTMLLIElement>(".liste > li")];
+  const compteur = document.querySelector<HTMLParagraphElement>(".compteur")!;
+  function appliquer() {
+    const d = new FormData(form);
+    const support = String(d.get("support") || "");
+    const signal = String(d.get("signal") || "");
+    let n = 0;
+    for (const li of items) {
+      const ok = (!support || li.dataset.supports!.split(" ").includes(support)) && (!signal || li.dataset.signal === signal);
+      li.hidden = !ok;
+      if (ok) n++;
+    }
+    compteur.textContent = support || signal ? `${n} motif${n > 1 ? "s" : ""} affiché${n > 1 ? "s" : ""}` : "";
+  }
+  form.addEventListener("change", appliquer);
+</script>
+
+<style>
+  .avertissement { margin: 1.75rem 0 0; padding: 0.9rem 1rem; background: var(--papier-2); max-width: 46rem; }
+  .avertissement p { margin: 0; }
+  .barre { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; border-bottom: 1px solid var(--encre); margin-top: 2.5rem; padding-bottom: 0.6rem; }
+  .barre h2 { margin: 0; }
+  .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 0.8rem; align-items: baseline; font-size: 0.9rem; }
+  legend { float: left; margin-right: 0.6rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--encre-douce); }
+  label { cursor: pointer; }
+  input[type="radio"] { accent-color: var(--rouille); }
+  .compteur { min-height: 1.4em; margin: 0.4rem 0 0; font-size: 0.9rem; }
+  .liste { list-style: none; margin: 0; padding: 0; counter-reset: m; }
+  .liste li { border-bottom: 1px solid var(--filet); counter-increment: m; }
+  .ligne {
+    display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; grid-template-areas: "n t meta" "n d meta";
+    column-gap: 1rem; padding: 0.9rem 0.25rem; text-decoration: none;
+  }
+  .ligne::before { content: counter(m, decimal-leading-zero); grid-area: n; font-family: var(--mono); font-size: 0.8rem; color: var(--encre-douce); padding-top: 0.3rem; }
+  .ligne:hover { background: var(--papier-2); color: inherit; }
+  .ligne:hover .t { text-decoration: underline; text-decoration-color: var(--rouille); }
+  .t { grid-area: t; font-family: var(--titre); font-size: 1.15rem; font-weight: 600; }
+  .d { grid-area: d; font-size: 0.93rem; max-width: 44rem; }
+  .meta { grid-area: meta; display: flex; flex-direction: column; align-items: end; gap: 0.35rem; padding-top: 0.25rem; }
+  .supports { display: flex; gap: 0.25rem; flex-wrap: wrap; justify-content: end; }
+  @media (max-width: 40rem) {
+    .ligne { grid-template-columns: 1.75rem minmax(0, 1fr); grid-template-areas: "n t" "n d" "n meta"; }
+    .meta { flex-direction: row; align-items: center; justify-content: start; margin-top: 0.4rem; }
+  }
+</style>
