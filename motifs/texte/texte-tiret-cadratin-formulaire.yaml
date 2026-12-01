@@ -1,0 +1,32 @@
+id: texte-tiret-cadratin-formulaire
+titre: Tiret cadratin (U+2014) à toutes les phrases
+supports: [texte, mail, web]
+categorie: ponctuation
+description: >-
+  Usage fréquent du tiret long pour insérer une incise ou créer un effet de
+  chute, là où un francophone mettrait une virgule, des parenthèses ou deux-points.
+pourquoi: >-
+  Hypothèse : convention typographique de l'anglais éditorial, transposée telle
+  quelle dans les textes en français.
+signal: faible
+prevalence_humaine: >-
+  Utilisé par de nombreux auteurs et typographes. Le guide Wikipédia insiste sur
+  le fait que ce n'est pas une preuve. En français, la fréquence et la place
+  (incise à l'anglaise) sont plus parlantes que la simple présence.
+antidote: >-
+  Choisir la ponctuation française adaptée : virgule, parenthèses, deux-points,
+  ou couper en deux phrases.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Le prototype est prêt [tiret cadratin] et il fonctionne. Le résultat ? Un
+      gain de temps [tiret cadratin] considérable.
+sources:
+  - titre: "Wikipedia: Signs of AI writing (WikiProject AI Cleanup)"
+    url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+    licence: CC BY-SA 4.0
+  - titre: "FlowingData, Signs of AI writing on Wikipedia"
+    url: https://flowingdata.com/2025/10/20/signs-of-ai-writing-on-wikipedia/
+statut: propose
+auteurs: [essenlive]
+cree_le: 2026-12-01

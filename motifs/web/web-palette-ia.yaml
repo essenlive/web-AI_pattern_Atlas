@@ -1,0 +1,31 @@
+id: web-palette-ia
+titre: "Palette « IA » : dégradé violet vers bleu, cyan sur fond sombre"
+supports: [web, visuel]
+categorie: couleur
+description: >-
+  Dégradés violet vers bleu, accents cyan ou néon sur fond très sombre, souvent
+  avec un halo lumineux derrière le titre principal.
+pourquoi: >-
+  Hypothèse : esthétique dominante des sites tech et SaaS de 2020 à 2024, donc
+  du corpus de templates sur lequel les modèles ont appris.
+signal: moyen
+prevalence_humaine: >-
+  Très présent dans les sites de startups et de crypto avant l'IA générative.
+  Le motif signale surtout un choix par défaut, humain ou non.
+antidote: >-
+  Partir de l'identité de la marque ou du sujet (matériaux, lieu, histoire)
+  pour construire la palette, et utiliser des neutres teintés.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Hero plein écran fond #0b0b12, titre en dégradé #7c3aed vers #2563eb, halo
+      flou violet derrière, bouton cyan lumineux.
+sources:
+  - titre: "Impeccable, anti-patterns (couleur)"
+    url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns
+  - titre: "Impeccable, galerie de motifs"
+    url: https://impeccable.style/gallery
+statut: propose
+voir_aussi: [web-texte-en-degrade, web-glassmorphism-generalise]
+auteurs: [essenlive]
+cree_le: 2026-12-01

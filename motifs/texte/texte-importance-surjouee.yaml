@@ -1,0 +1,33 @@
+id: texte-importance-surjouee
+titre: Importance surjouée
+supports: [texte, mail, web]
+categorie: ton
+description: >-
+  Le texte gonfle la portée de son sujet avec des formules génériques sur
+  l'héritage, le symbole ou le "mouvement plus large", même quand le sujet est
+  modeste (un commerce de quartier, une petite exposition).
+pourquoi: >-
+  Hypothèse : en l'absence de faits précis, le modèle comble avec les tournures
+  les plus probables du registre élogieux.
+signal: moyen
+prevalence_humaine: >-
+  Très courant dans la communication institutionnelle, les dossiers de presse et
+  les candidatures à des appels à projets, bien avant l'IA générative.
+antidote: >-
+  Remplacer chaque affirmation d'importance par un fait vérifiable : une date,
+  un chiffre, un nom, une conséquence concrète.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Inauguré en 2019, le café s'impose comme un véritable témoignage de la
+      vitalité culturelle du quartier, marquant un tournant dans l'histoire locale.
+    version_humaine: >-
+      Le café a ouvert en 2019. Il accueille un concert par mois et emploie quatre
+      personnes.
+sources:
+  - titre: "Wikipedia: Signs of AI writing (WikiProject AI Cleanup)"
+    url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+    licence: CC BY-SA 4.0
+statut: propose
+auteurs: [essenlive]
+cree_le: 2026-12-01

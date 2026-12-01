@@ -1,0 +1,39 @@
+name: Signaler une observation
+description: J'ai croisé un ou plusieurs motifs existants
+title: "[observation] "
+labels: [observation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Décris **le type de production**, pas qui l'a faite. Pas de lien, pas de nom, pas de capture non anonymisée.
+  - type: input
+    id: motifs
+    attributes:
+      label: Identifiants des motifs observés
+      placeholder: web-palette-ia, web-grille-cartes-identiques
+    validations: { required: true }
+  - type: dropdown
+    id: support
+    attributes:
+      label: Support
+      options: [texte, mail, web, visuel, video, audio]
+    validations: { required: true }
+  - type: input
+    id: contexte
+    attributes:
+      label: Contexte (sans nom propre)
+      placeholder: affiche d'un événement associatif
+    validations: { required: true }
+  - type: textarea
+    id: description
+    attributes:
+      label: Ce que tu as remarqué
+    validations: { required: true }
+  - type: checkboxes
+    id: charte
+    attributes:
+      label: Charte
+      options:
+        - label: Mon observation ne permet d'identifier ni personne ni organisation.
+          required: true

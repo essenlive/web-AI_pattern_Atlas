@@ -1,0 +1,27 @@
+id: visuel-pseudo-glyphes
+titre: Texte secondaire en pseudo-lettres
+supports: [visuel, video]
+categorie: typographie
+description: >-
+  Sur une affiche ou une illustration, le titre est lisible mais les textes
+  secondaires (enseignes, étiquettes, petites lignes) sont faits de formes qui
+  ressemblent à des lettres sans en être.
+pourquoi: >-
+  Les générateurs d'images reproduisent l'apparence du texte sans en modéliser
+  l'orthographe, surtout pour les petits éléments.
+signal: fort
+prevalence_humaine: >-
+  Quasi inexistant chez les humains, sauf "lorem ipsum" visuel volontaire ou
+  écriture inventée assumée.
+antidote: >-
+  Composer tout le texte dans un logiciel de mise en page, par-dessus l'image.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Affiche de festival : le nom du festival est net, mais les noms des groupes
+      en bas sont une suite de caractères illisibles.
+sources: []
+statut: propose
+observe_depuis: 2022-08
+auteurs: [essenlive]
+cree_le: 2026-12-01

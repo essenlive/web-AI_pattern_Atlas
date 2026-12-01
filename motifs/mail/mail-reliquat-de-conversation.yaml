@@ -1,0 +1,29 @@
+id: mail-reliquat-de-conversation
+titre: Reliquat de conversation avec le chatbot
+supports: [mail, texte, web]
+categorie: copier-coller
+description: >-
+  Une phrase adressée à l'utilisateur du chatbot reste dans le texte final :
+  « Bien sûr ! Voici une version plus formelle : », « N'hésitez pas si vous
+  souhaitez que j'ajuste le ton », « [Insérer le nom ici] ».
+pourquoi: >-
+  Copier-coller de la réponse entière sans relecture.
+signal: fort
+prevalence_humaine: >-
+  Quasi inexistant avant l'IA générative, à part les champs de modèles de mail
+  non remplis.
+antidote: >-
+  Relire le premier et le dernier paragraphe avant envoi : c'est là que se
+  logent ces restes.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Bien sûr ! Voici une proposition de mail : Bonjour [Prénom], je me permets
+      de revenir vers vous concernant notre échange...
+sources:
+  - titre: "Wikipedia: Signs of AI writing (WikiProject AI Cleanup)"
+    url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+    licence: CC BY-SA 4.0
+statut: propose
+auteurs: [essenlive]
+cree_le: 2026-12-01

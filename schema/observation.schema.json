@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/essenlive/web-AI_pattern_Atlas/schema/observation.schema.json",
+  "title": "Observation",
+  "description": "Une occurrence d'un ou plusieurs motifs, vue quelque part. Anonyme par construction : on décrit le contexte, jamais la personne ou l'organisation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "motifs", "date", "support", "contexte", "description", "contributeur"],
+  "properties": {
+    "id": {
+      "description": "AAAA-MM-JJ-<support>-<court-slug>",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-(texte|mail|web|visuel|video|audio)-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "motifs": {
+      "description": "Identifiants des motifs observés.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    },
+    "date": { "type": "string", "format": "date" },
+    "support": { "enum": ["texte", "mail", "web", "visuel", "video", "audio"] },
+    "contexte": {
+      "description": "Secteur ou type de production, sans nom propre (ex. 'page d'accueil de startup SaaS', 'affiche d'événement associatif').",
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 140
+    },
+    "description": { "type": "string", "minLength": 10 },
+    "extrait": {
+      "description": "Extrait anonymisé ou reformulé. Pas de nom, d'adresse, d'URL ni de marque.",
+      "type": "string"
+    },
+    "image": { "type": "string", "pattern": "^medias/[a-z0-9._/-]+$" },
+    "contributeur": { "type": "string" }
+  }
+}

@@ -1,0 +1,30 @@
+id: texte-regle-de-trois
+titre: Règle de trois systématique
+supports: [texte, mail, web]
+categorie: rythme
+description: >-
+  Les adjectifs, les arguments ou les bénéfices arrivent presque toujours par
+  groupes de trois : « simple, rapide et efficace ».
+pourquoi: >-
+  Hypothèse : le ternaire sonne "complet" et il est surreprésenté dans les textes
+  persuasifs.
+signal: faible
+prevalence_humaine: >-
+  Procédé rhétorique enseigné depuis l'Antiquité et omniprésent en publicité.
+  Indice seulement quand il revient à chaque phrase.
+antidote: >-
+  Garder le nombre d'éléments qui correspond à la réalité : un, deux ou cinq.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Notre studio conçoit des objets durables, élégants et innovants, pour des
+      clients exigeants, curieux et engagés.
+    version_humaine: >-
+      Notre studio conçoit des luminaires en chêne massif.
+sources:
+  - titre: "Wikipedia: Signs of AI writing (WikiProject AI Cleanup)"
+    url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+    licence: CC BY-SA 4.0
+statut: propose
+auteurs: [essenlive]
+cree_le: 2026-12-01

@@ -1,0 +1,33 @@
+id: texte-parallelisme-negatif
+titre: "Parallélisme négatif : « ce n'est pas X, c'est Y »"
+supports: [texte, mail, web]
+categorie: rhétorique
+description: >-
+  Construction qui écarte une idée pour en affirmer une plus forte : « ce n'est
+  pas seulement un outil, c'est une philosophie », « il ne s'agit pas de X, mais
+  de Y ». Répétée plusieurs fois dans un même texte.
+pourquoi: >-
+  Hypothèse : figure très présente dans les textes marketing et les posts de
+  réseaux sociaux du corpus d'entraînement, renforcée par l'effet d'emphase.
+signal: moyen
+prevalence_humaine: >-
+  Figure classique de la rhétorique publicitaire et des discours. C'est la
+  répétition dans un texte court qui devient un indice, pas l'occurrence isolée.
+antidote: >-
+  Dire directement ce que la chose est, sans l'opposer à ce qu'elle n'est pas.
+  Une fois par texte au maximum.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Ce n'est pas un simple atelier, c'est une expérience. Ce n'est pas qu'une
+      formation, c'est un changement de regard.
+    version_humaine: >-
+      L'atelier dure trois heures. On y fabrique une lampe que l'on repart avec.
+sources:
+  - titre: "Wikipedia: Signs of AI writing (WikiProject AI Cleanup)"
+    url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+    licence: CC BY-SA 4.0
+statut: propose
+voir_aussi: [texte-regle-de-trois]
+auteurs: [essenlive]
+cree_le: 2026-12-01

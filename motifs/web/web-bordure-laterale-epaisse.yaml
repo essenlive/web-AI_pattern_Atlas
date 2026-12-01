@@ -1,0 +1,24 @@
+id: web-bordure-laterale-epaisse
+titre: Bordure de couleur épaisse sur un seul côté
+supports: [web]
+categorie: détails visuels
+description: >-
+  Bloc à coins arrondis avec une bordure colorée épaisse uniquement à gauche (ou
+  en haut), utilisée comme accent par défaut pour les encadrés et citations.
+signal: moyen
+prevalence_humaine: >-
+  Existe dans les thèmes de documentation et de blog, mais beaucoup plus rare
+  combinée aux coins arrondis.
+antidote: >-
+  Distinguer un encadré par l'espace, le fond ou la typographie.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Encadré « Astuce » fond gris clair, border-radius 12px, border-left 4px
+      violet.
+sources:
+  - titre: "Impeccable, anti-patterns (détails visuels)"
+    url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns
+statut: propose
+auteurs: [essenlive]
+cree_le: 2026-12-01

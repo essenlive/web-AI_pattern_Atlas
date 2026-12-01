@@ -1,0 +1,30 @@
+id: web-grille-cartes-identiques
+titre: Grille de cartes identiques (icône, titre, texte)
+supports: [web]
+categorie: mise en page
+description: >-
+  Section "fonctionnalités" en trois ou six cartes de même taille, chacune avec
+  une icône arrondie, un titre court et deux lignes de texte. Parfois des cartes
+  dans des cartes.
+pourquoi: >-
+  Hypothèse : structure la plus fréquente des landing pages, donc la plus
+  probable quand rien ne contraint la mise en page.
+signal: moyen
+prevalence_humaine: >-
+  Standard des templates Bootstrap et des thèmes de landing page depuis les
+  années 2010.
+antidote: >-
+  Laisser le contenu dicter la forme : une fonctionnalité importante mérite plus
+  de place qu'une secondaire. Montrer le produit plutôt qu'une icône.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Trois cartes blanches à coins arrondis et ombre portée : « Rapide »,
+      « Sécurisé », « Évolutif », chacune avec une icône dans un cercle pastel.
+sources:
+  - titre: "Impeccable, anti-patterns (mise en page)"
+    url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns
+statut: propose
+voir_aussi: [web-icone-sur-chaque-titre, texte-regle-de-trois]
+auteurs: [essenlive]
+cree_le: 2026-12-01

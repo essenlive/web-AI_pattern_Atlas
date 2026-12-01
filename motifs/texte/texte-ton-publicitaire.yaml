@@ -1,0 +1,33 @@
+id: texte-ton-publicitaire
+titre: Ton de brochure touristique
+supports: [texte, web, mail]
+categorie: ton
+description: >-
+  Vocabulaire promotionnel appliqué à tout : les cadres sont « exceptionnels »,
+  les vues « à couper le souffle », les espaces « modernes et lumineux », même
+  dans un texte censé être neutre.
+pourquoi: >-
+  Hypothèse : le web est saturé de textes commerciaux, qui pèsent lourd dans le
+  corpus d'entraînement.
+signal: faible
+prevalence_humaine: >-
+  C'est le registre normal des annonces immobilières et des sites d'hôtels.
+  Indice seulement hors de ce contexte.
+antidote: >-
+  Décrire plutôt que qualifier : orientation, surface, matériaux, distance.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Niché au cœur d'un quartier vibrant, cet atelier lumineux offre un cadre
+      inspirant et chaleureux.
+    version_humaine: >-
+      Atelier de 60 m² au rez-de-chaussée, verrière orientée nord, à 5 minutes du
+      métro.
+sources:
+  - titre: "Wikipedia: Signs of AI writing (WikiProject AI Cleanup)"
+    url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+    licence: CC BY-SA 4.0
+statut: propose
+voir_aussi: [texte-importance-surjouee]
+auteurs: [essenlive]
+cree_le: 2026-12-01

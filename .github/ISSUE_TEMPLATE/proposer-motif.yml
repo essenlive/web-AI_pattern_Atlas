@@ -1,0 +1,47 @@
+name: Proposer un motif
+description: Proposer un nouveau motif récurrent des productions IA
+title: "[motif] "
+labels: [motif, propose]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci ! Rappel de la [charte](../blob/main/CHARTE.md) : **aucun exemple réel identifiable** (nom, marque, lien, capture non anonymisée).
+  - type: dropdown
+    id: support
+    attributes:
+      label: Support principal
+      options: [texte, mail, web, visuel, video, audio]
+    validations: { required: true }
+  - type: input
+    id: titre
+    attributes:
+      label: Nom du motif
+    validations: { required: true }
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations: { required: true }
+  - type: textarea
+    id: exemple
+    attributes:
+      label: Exemple reconstitué ou anonymisé
+    validations: { required: true }
+  - type: textarea
+    id: prevalence
+    attributes:
+      label: Ce motif existait-il chez les humains avant l'IA ? Où ?
+      description: Le champ le plus important. Il distingue un indice d'un préjugé.
+    validations: { required: true }
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources (liens publics vers des articles ou guides)
+  - type: checkboxes
+    id: charte
+    attributes:
+      label: Charte
+      options:
+        - label: Mon exemple ne permet d'identifier ni personne ni organisation.
+          required: true

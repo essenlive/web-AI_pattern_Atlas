@@ -1,0 +1,25 @@
+id: web-hero-metrique
+titre: "Gros chiffre, petit libellé, accent dégradé"
+supports: [web, visuel]
+categorie: mise en page
+description: >-
+  Bandeau de chiffres clés (« 10k+ utilisateurs », « 99,9 % de disponibilité »)
+  en très grande taille, petit libellé dessous, souvent avec un accent en
+  dégradé. Les chiffres sont parfois inventés ou placeholders.
+signal: moyen
+prevalence_humaine: >-
+  Courant dans les sites SaaS. Devient un indice fort quand les chiffres sont
+  invraisemblables pour une structure qui vient de se lancer.
+antidote: >-
+  N'afficher que des chiffres réels et sourcés, ou supprimer la section.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      « 500+ clients satisfaits | 98 % de recommandation | 24/7 support » sur le
+      site d'une entreprise créée le mois précédent.
+sources:
+  - titre: "Impeccable, anti-patterns (mise en page)"
+    url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns
+statut: propose
+auteurs: [essenlive]
+cree_le: 2026-12-01

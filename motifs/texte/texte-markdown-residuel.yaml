@@ -1,0 +1,33 @@
+id: texte-markdown-residuel
+titre: Markdown résiduel et gras partout
+supports: [texte, mail, web]
+categorie: mise en forme
+description: >-
+  Des symboles de syntaxe Markdown apparaissent bruts dans un support qui ne les
+  interprète pas (« **mot** », « ## Titre »), ou chaque puce commence par un
+  intitulé en gras suivi de deux-points.
+pourquoi: >-
+  Les interfaces de chatbot affichent du Markdown. Le copier-coller vers un
+  autre outil laisse les symboles ou une structure en puces à intitulés gras.
+signal: fort
+prevalence_humaine: >-
+  Les symboles bruts sont rares chez les humains hors développeurs. Le gras à
+  chaque puce existe dans les présentations d'entreprise, c'est donc la version
+  "symboles bruts" qui est un indice fort.
+antidote: >-
+  Relire dans le support final. Écrire en phrases quand le contenu n'est pas une
+  vraie liste.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Bonjour, voici les points clés : **Budget :** validé. **Planning :** à
+      confirmer. ## Prochaines étapes
+sources:
+  - titre: "Wikipedia: Signs of AI writing (WikiProject AI Cleanup)"
+    url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+    licence: CC BY-SA 4.0
+  - titre: "The Decoder, Here's how to spot AI writing, according to Wikipedia editors"
+    url: https://the-decoder.com/heres-how-to-spot-ai-writing-according-to-wikipedia-editors/
+statut: propose
+auteurs: [essenlive]
+cree_le: 2026-12-01

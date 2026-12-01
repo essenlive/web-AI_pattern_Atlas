@@ -1,0 +1,30 @@
+id: texte-conclusion-systematique
+titre: Conclusion systématique
+supports: [texte, mail, web]
+categorie: structure
+description: >-
+  Chaque section ou chaque message se termine par un résumé (« En résumé »,
+  « En somme ») ou par une formule d'équilibre du type « Malgré les défis, X
+  reste porteur d'avenir ».
+pourquoi: >-
+  Hypothèse : héritage du format dissertation et des réponses de chatbot qui
+  récapitulent par défaut.
+signal: moyen
+prevalence_humaine: >-
+  Normal dans les copies scolaires et certains rapports. Inhabituel dans un mail
+  court ou une page web.
+antidote: >-
+  S'arrêter quand l'information est donnée. Si une conclusion est utile, qu'elle
+  dise quelque chose de nouveau (une décision, une prochaine étape).
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      En somme, malgré certains défis, le projet demeure une initiative
+      prometteuse qui continuera d'inspirer les générations futures.
+sources:
+  - titre: "Wikipedia: Signs of AI writing (WikiProject AI Cleanup)"
+    url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+    licence: CC BY-SA 4.0
+statut: propose
+auteurs: [essenlive]
+cree_le: 2026-12-01

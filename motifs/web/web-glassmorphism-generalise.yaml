@@ -1,0 +1,25 @@
+id: web-glassmorphism-generalise
+titre: Glassmorphism et halos partout
+supports: [web, visuel]
+categorie: détails visuels
+description: >-
+  Cartes semi-transparentes floutées, halos lumineux décoratifs et ombres par
+  défaut appliqués à la plupart des éléments.
+signal: faible
+prevalence_humaine: >-
+  Tendance de design apparue vers 2020, largement reprise par les humains.
+antidote: >-
+  Réserver les effets à un ou deux éléments qui en ont besoin, et justifier
+  chaque ombre par une hiérarchie réelle.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Fond sombre avec deux taches floues violette et bleue, cartes
+      backdrop-filter: blur(20px) avec bordure blanche à 10 % d'opacité.
+sources:
+  - titre: "Impeccable, anti-patterns (détails visuels)"
+    url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns
+statut: propose
+voir_aussi: [web-palette-ia]
+auteurs: [essenlive]
+cree_le: 2026-12-01

@@ -1,0 +1,27 @@
+id: visuel-rendu-lisse-uniforme
+titre: Rendu lisse et éclairage uniforme
+supports: [visuel, web]
+categorie: rendu
+description: >-
+  Image très propre, peau ou matières "plastique", éclairage doux venant de
+  partout, profondeur de champ cinématographique et composition centrée, quel
+  que soit le sujet.
+pourquoi: >-
+  Hypothèse : convergence des générateurs vers une esthétique "photo de stock
+  premium" jugée agréable lors de leur entraînement.
+signal: moyen
+prevalence_humaine: >-
+  Proche de la photo de stock retouchée et du rendu 3D commercial. À évaluer
+  avec d'autres indices (détails incohérents, objets fusionnés).
+antidote: >-
+  Utiliser de vraies photos du projet, même imparfaites, ou un parti pris
+  graphique marqué.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Visuel d'atelier : un artisan souriant au centre, lumière dorée, arrière-plan
+      flou parfait, outils sur l'établi aux formes légèrement fondues.
+sources: []
+statut: propose
+auteurs: [essenlive]
+cree_le: 2026-12-01

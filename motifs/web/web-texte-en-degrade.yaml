@@ -1,0 +1,26 @@
+id: web-texte-en-degrade
+titre: Texte en dégradé pour faire de l'effet
+supports: [web, visuel]
+categorie: couleur
+description: >-
+  Titres ou chiffres clés remplis d'un dégradé de couleur, à but purement
+  décoratif.
+signal: moyen
+prevalence_humaine: >-
+  Effet popularisé par certaines grandes marques tech et repris par les
+  templates. Choix légitime s'il est isolé et assumé.
+antidote: >-
+  Hiérarchiser par la taille, la graisse ou l'espace plutôt que par un effet de
+  remplissage.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      « Construisez le futur, aujourd'hui. » en 72 px, rempli d'un dégradé rose
+      vers violet.
+sources:
+  - titre: "Impeccable, anti-patterns (couleur)"
+    url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns
+statut: propose
+voir_aussi: [web-palette-ia]
+auteurs: [essenlive]
+cree_le: 2026-12-01

@@ -1,0 +1,23 @@
+id: web-icone-sur-chaque-titre
+titre: Une icône au-dessus de chaque titre
+supports: [web]
+categorie: typographie
+description: >-
+  Chaque titre de section ou de carte est précédé d'une grande icône dans un
+  carré ou un cercle arrondi, sans que l'icône apporte d'information.
+signal: faible
+prevalence_humaine: >-
+  Très répandu dans les kits UI et les templates.
+antidote: >-
+  N'utiliser une icône que si elle aide à reconnaître ou à naviguer.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      Icône éclair dans un carré violet clair, puis « Performance », puis deux
+      lignes de texte.
+sources:
+  - titre: "Impeccable, anti-patterns (typographie)"
+    url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns
+statut: propose
+auteurs: [essenlive]
+cree_le: 2026-12-01

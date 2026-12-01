@@ -1,0 +1,26 @@
+id: web-police-par-defaut
+titre: Police par défaut (Inter, Roboto, Arial)
+supports: [web]
+categorie: typographie
+description: >-
+  Le site entier utilise une police générique par défaut, sans choix
+  typographique lié au projet.
+signal: faible
+prevalence_humaine: >-
+  Inter et Roboto sont d'excellentes polices utilisées par d'innombrables
+  équipes. Ce motif seul ne dit presque rien : il ne compte qu'en combinaison
+  avec d'autres.
+antidote: >-
+  Choisir une typographie qui raconte quelque chose du projet, ou assumer la
+  neutralité avec un vrai travail de hiérarchie.
+exemples:
+  - nature: reconstitue
+    contenu: >-
+      font-family: Inter, sans-serif sur tous les niveaux de titre et de texte,
+      graisses 400 et 700 uniquement.
+sources:
+  - titre: "Impeccable, anti-patterns (typographie)"
+    url: https://www.mintlify.com/pbakaus/impeccable/concepts/anti-patterns
+statut: propose
+auteurs: [essenlive]
+cree_le: 2026-12-01
