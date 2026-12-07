@@ -1,1 +1,291 @@
-[]
+[
+  {
+    "id": "mail-reliquat-de-conversation",
+    "titre": "Reliquat de conversation avec le chatbot",
+    "supports": [
+      "mail",
+      "texte",
+      "web"
+    ],
+    "signal_editorial": "fort",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 1
+  },
+  {
+    "id": "texte-conclusion-systematique",
+    "titre": "Conclusion systématique",
+    "supports": [
+      "texte",
+      "mail",
+      "web"
+    ],
+    "signal_editorial": "moyen",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 2
+  },
+  {
+    "id": "texte-importance-surjouee",
+    "titre": "Importance surjouée",
+    "supports": [
+      "texte",
+      "mail",
+      "web"
+    ],
+    "signal_editorial": "moyen",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 3
+  },
+  {
+    "id": "texte-markdown-residuel",
+    "titre": "Markdown résiduel et gras partout",
+    "supports": [
+      "texte",
+      "mail",
+      "web"
+    ],
+    "signal_editorial": "fort",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 4
+  },
+  {
+    "id": "texte-parallelisme-negatif",
+    "titre": "Parallélisme négatif : « ce n'est pas X, c'est Y »",
+    "supports": [
+      "texte",
+      "mail",
+      "web"
+    ],
+    "signal_editorial": "moyen",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 5
+  },
+  {
+    "id": "texte-participe-present-analytique",
+    "titre": "Participe présent analytique en fin de phrase",
+    "supports": [
+      "texte",
+      "web"
+    ],
+    "signal_editorial": "moyen",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 6
+  },
+  {
+    "id": "texte-regle-de-trois",
+    "titre": "Règle de trois systématique",
+    "supports": [
+      "texte",
+      "mail",
+      "web"
+    ],
+    "signal_editorial": "faible",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 7
+  },
+  {
+    "id": "texte-tiret-cadratin-formulaire",
+    "titre": "Tiret cadratin (U+2014) à toutes les phrases",
+    "supports": [
+      "texte",
+      "mail",
+      "web"
+    ],
+    "signal_editorial": "faible",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 8
+  },
+  {
+    "id": "texte-ton-publicitaire",
+    "titre": "Ton de brochure touristique",
+    "supports": [
+      "texte",
+      "web",
+      "mail"
+    ],
+    "signal_editorial": "faible",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 9
+  },
+  {
+    "id": "visuel-pseudo-glyphes",
+    "titre": "Texte secondaire en pseudo-lettres",
+    "supports": [
+      "visuel",
+      "video"
+    ],
+    "signal_editorial": "fort",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 10
+  },
+  {
+    "id": "visuel-rendu-lisse-uniforme",
+    "titre": "Rendu lisse et éclairage uniforme",
+    "supports": [
+      "visuel",
+      "web"
+    ],
+    "signal_editorial": "moyen",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 11
+  },
+  {
+    "id": "web-bordure-laterale-epaisse",
+    "titre": "Bordure de couleur épaisse sur un seul côté",
+    "supports": [
+      "web"
+    ],
+    "signal_editorial": "moyen",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 12
+  },
+  {
+    "id": "web-glassmorphism-generalise",
+    "titre": "Glassmorphism et halos partout",
+    "supports": [
+      "web",
+      "visuel"
+    ],
+    "signal_editorial": "faible",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 13
+  },
+  {
+    "id": "web-grille-cartes-identiques",
+    "titre": "Grille de cartes identiques (icône, titre, texte)",
+    "supports": [
+      "web"
+    ],
+    "signal_editorial": "moyen",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 14
+  },
+  {
+    "id": "web-hero-metrique",
+    "titre": "Gros chiffre, petit libellé, accent dégradé",
+    "supports": [
+      "web",
+      "visuel"
+    ],
+    "signal_editorial": "moyen",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 15
+  },
+  {
+    "id": "web-icone-sur-chaque-titre",
+    "titre": "Une icône au-dessus de chaque titre",
+    "supports": [
+      "web"
+    ],
+    "signal_editorial": "faible",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 16
+  },
+  {
+    "id": "web-palette-ia",
+    "titre": "Palette « IA » : dégradé violet vers bleu, cyan sur fond sombre",
+    "supports": [
+      "web",
+      "visuel"
+    ],
+    "signal_editorial": "moyen",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 17
+  },
+  {
+    "id": "web-police-par-defaut",
+    "titre": "Police par défaut (Inter, Roboto, Arial)",
+    "supports": [
+      "web"
+    ],
+    "signal_editorial": "faible",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 18
+  },
+  {
+    "id": "web-texte-en-degrade",
+    "titre": "Texte en dégradé pour faire de l'effet",
+    "supports": [
+      "web",
+      "visuel"
+    ],
+    "signal_editorial": "moyen",
+    "statut": "propose",
+    "issue": null,
+    "pour": 0,
+    "contre": 0,
+    "score": 0.0,
+    "rang": 19
+  }
+]
